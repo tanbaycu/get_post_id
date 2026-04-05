@@ -6,6 +6,10 @@ app = Flask(__name__)
 
 @app.route('/')
 def index():
+    user_agent = request.headers.get('User-Agent', '').lower()
+    is_mobile = any(keyword in user_agent for keyword in ['android', 'iphone', 'ipad', 'mobile', 'webos'])
+    if is_mobile:
+        return render_template('mobile.html')
     return render_template('index.html')
 
 @app.route('/batch')
@@ -21,6 +25,11 @@ def extract():
     """
     API endpoint để trích xuất FB ID từ URL
     """
+    # Khóa bảo mật Authentication (Author) chặn abuse
+    auth_token = request.headers.get('X-Origin-Token')
+    if auth_token != 'fb_extractor_v1_tanbaycu_secret_key':
+        return jsonify({'success': False, 'error': 'Access Denied: Unregistered API Call'}), 403
+
     data = request.get_json()
     if not data or 'url' not in data:
         return jsonify({'success': False, 'error': 'Thiếu tham số url'}), 400

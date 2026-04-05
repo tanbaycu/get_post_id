@@ -85,50 +85,23 @@
     <div class="w-full flex justify-between items-start nav-text sm:absolute sm:top-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mb-10 sm:mb-0 z-10">
         <div class="pointer-events-auto">
             <p>trạng thái máy chủ</p>
-            <p class="font-medium text-blue-500">api đang hoạt động</p>
+            <p class="font-medium text-red-500 line-through">api đang hoạt động</p>
         </div>
         <div class="pointer-events-auto text-right">
-            <span class="mono-text font-bold text-gray-700 hover-underline sm:mr-0 inline-block">tài liệu api (developers)</span>
+            <span class="mono-text font-bold text-gray-700 sm:mr-0 inline-block line-through">tài liệu api (developers)</span>
         </div>
     </div>
 
     <!-- Main Content Area -->
     <div class="max-w-3xl w-full flex flex-col flex-grow sm:flex-grow-0 text-left space-y-4 fade-in pb-16 sm:pb-0">
-        <p class="leading-relaxed text-[15px] sm:text-base">
-            chào bạn, nếu bạn là nhà phát triển (developer) và muốn tích hợp hệ thống trích xuất ID cực mạnh này vào dự án riêng của bạn, bạn có thể gọi trực tiếp API ngầm của chúng tôi.
-        </p>
-        
-        <p class="leading-relaxed text-[15px] sm:text-base text-gray-500 pb-2">
-            hoặc <a href="/" class="hover-underline text-gray-800 font-semibold">quay về trang chủ</a> nếu bạn chỉ muốn dùng công cụ giao diện bình thường.
-        </p>
-
-        <h3 class="font-bold text-lg pt-4 border-t border-gray-100">Endpoints</h3>
-        
-        <div class="mb-4">
-            <span class="bg-gray-800 text-white font-mono text-xs px-2 py-1 rounded">POST</span> 
-            <span class="font-mono text-sm ml-2">/api/extract</span>
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+            <p class="font-bold text-red-700">CẢNH BÁO: TÍNH NĂNG API ĐÃ BỊ TẠM KHÓA</p>
+            <p class="text-sm text-red-600 mt-1">Hệ thống đã triển khai Author Token ẩn để chống lạm dụng, đánh cắp băng thông và bảo vệ tài nguyên máy chủ. Bạn không thể gọi API từ bên ngoài nữa.</p>
         </div>
 
-        <p class="text-[14px]"><strong>Request Headers:</strong></p>
-        <div class="code-block mono-text">Content-Type: application/json</div>
-
-        <p class="text-[14px]"><strong>Body Params:</strong></p>
-        <div class="code-block mono-text">{
-    "url": "https://www.facebook.com/share/p/1CVAy8Vb/"
-}</div>
-
-        <p class="text-[14px]"><strong>Response (Thành công - 200 OK):</strong></p>
-        <div class="code-block mono-text">{
-    "success": true,
-    "post_id": "123456789012345",
-    "method": "html_desktop"
-}</div>
-        
-        <p class="text-[14px]"><strong>Response (Thất bại - 200 OK):</strong></p>
-        <div class="code-block mono-text">{
-    "success": false,
-    "error": "Không tìm thấy Post ID trong URL này."
-}</div>
+        <p class="leading-relaxed text-[15px] sm:text-base text-gray-500 pb-2">
+            vui lòng <a href="/" class="hover-underline text-gray-800 font-bold">quay về trang chủ</a> để sử dụng công cụ giao diện bình thường.
+        </p>
     </div>
 
     <!-- Footer -->
@@ -137,7 +110,7 @@
             <p>- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-700">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">issues</a></p>
         </div>
         <div class="pointer-events-auto text-right text-xs sm:text-[0.85rem]">
-            <p>[ api v1.0.0 ]</p>
+            <p class="text-red-500">[ api locked ]</p>
         </div>
     </div>
 

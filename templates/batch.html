@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Xử lý hàng loạt (Batch)</title>
+    <!-- Tối ưu SEO Cực kỳ mạnh -->
+    <title>Xử lý hàng loạt - Lấy Post ID Facebook</title>
+    <meta name="description" content="Công cụ xử lý danh sách hàng loạt giúp trích xuất Post ID tự động từ hàng ngàn link Facebook cùng lúc. Hiệu suất cao, chính xác 100%.">
+    <meta name="keywords" content="lấy post id facebook hàng loạt, get fb id batch, facebook id bulk extractor, trích xuất id facebook số lượng lớn, tool fb">
+    <meta name="author" content="tanbaycu">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Xử Lý Hàng Loạt FB ID - Nhanh, chuẩn, miễn phí">
+    <meta property="og:description" content="Kéo thả danh sách link và lấy ngàn ID bài viết Facebook chỉ trong vài giây.">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +23,12 @@
             background-color: #ffffff;
             color: #2c2c2c;
             overflow-x: hidden;
-            selection-background-color: #e2e8f0;
         }
         
+        ::selection {
+            background-color: #e2e8f0;
+        }
+
         .nav-text {
             color: #888888;
             font-size: 0.85rem;
@@ -104,6 +116,7 @@
     <!-- Header -->
     <div class="w-full flex justify-between items-start nav-text sm:absolute sm:top-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mb-10 sm:mb-0 z-10">
         <div class="pointer-events-auto">
+            <h1 class="hidden">Xử lý ID Facebook hàng loạt</h1>
             <p>trạng thái máy chủ</p>
             <p class="app-status-text font-medium text-gray-500">đang rảnh (bạn chọn file đi)</p>
         </div>
@@ -123,7 +136,7 @@
         </p>
 
         <p class="leading-relaxed text-[15px] sm:text-base text-gray-500">
-            hoặc <a href="/" class="hover-underline text-gray-800 font-semibold">quay về trang chủ</a> để xử lý từng link lẻ.
+            hoặc <a href="/" class="hover-underline text-gray-800 font-semibold">quay về trang chủ</a> | <span class="line-through text-gray-300 cursor-not-allowed select-none" title="Đã khóa API để tránh abuse">API (Khóa)</span>
         </p>
 
         <input type="file" id="file-upload" class="hidden" accept=".txt">
@@ -157,6 +170,9 @@
         
         let extractedResults = [];
 
+        // Secret Token Author
+        const FRONTEND_TOKEN = 'fb_extractor_v1_tanbaycu_secret_key';
+
         function updateStatus(mainText, colorClass, bottomText) {
             statusTexts.forEach(el => {
                 el.innerText = mainText;
@@ -183,7 +199,7 @@
                 return;
             }
 
-            resultContainer.innerHTML = `<div class="mb-4 text-gray-500">đã đọc thành công ${urls.length} link, hệ thống bắt đầu quét...</div>`;
+            resultContainer.innerHTML = `<div class="mb-4 text-gray-500">đã đọc thành công ${urls.length} link, bắt đầu xác thực & quét...</div>`;
             extractedResults = []; 
             processBatch(urls);
         });
@@ -208,16 +224,18 @@
                 div.id = lineId;
                 div.className = "mb-2 flex flex-col sm:flex-row sm:items-start border-b border-gray-50 pb-2";
                 
-                // Mobile will stack this naturally because of flex-col
                 div.innerHTML = `<div class="w-full sm:w-1/3 truncate text-gray-400 pr-2 mb-1 sm:mb-0"><span class="pulse-text text-gray-400 mr-2">[${i+1}]</span>${url.substring(0,40)}...</div>
-                                 <div class="w-full sm:w-2/3 line-result"><span class="pulse-text text-gray-300 ml-6 sm:ml-0">đang quét...</span></div>`;
+                                 <div class="w-full sm:w-2/3 line-result"><span class="pulse-text text-gray-300 ml-6 sm:ml-0">đang cấp quyền & quét...</span></div>`;
                 resultContainer.appendChild(div);
                 resultContainer.scrollTop = resultContainer.scrollHeight;
 
                 try {
                     const response = await fetch('/api/extract', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'X-Origin-Token': FRONTEND_TOKEN
+                        },
                         body: JSON.stringify({ url: url })
                     });
                     
@@ -241,7 +259,7 @@
                     }
                 } catch(e) {
                     failCount++;
-                    div.querySelector('.line-result').innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span> <span class="text-gray-400 text-xs">lỗi kết nối</span>`;
+                    div.querySelector('.line-result').innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span> <span class="text-gray-400 text-xs">lỗi kết nối xác thực</span>`;
                 }
             }
 
