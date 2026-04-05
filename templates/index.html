@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lấy FB ID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Roboto', sans-serif;
+            background-color: #ffffff;
+            color: #2c2c2c;
+            overflow-x: hidden;
+            selection-background-color: #e2e8f0;
+        }
+        
+        .nav-text {
+            color: #888888;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        .mono-text {
+            font-family: monospace;
+        }
+
+        /* Hiệu ứng gạch chân khi hover chạy từ trái sang phải */
+        .hover-underline {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: bottom left;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .hover-underline:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Input field minimalism */
+        .input-minimal {
+            border: none;
+            outline: none;
+            border-bottom: 1px solid #e0e0e0;
+            width: 100%;
+            padding: 8px 0;
+            font-size: 1rem;
+            background: transparent;
+            transition: border-bottom-color 0.3s ease;
+            box-shadow: none;
+            color: #1a1a1a;
+        }
+
+        .input-minimal:focus {
+            border-bottom-color: #1a1a1a;
+        }
+        
+        .input-minimal::placeholder {
+            color: #a0a0a0;
+            font-weight: 400;
+        }
+
+        /* Status container */
+        .status-container {
+            min-height: 4rem;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        
+        .pulse-text {
+            animation: pulse-op 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-op {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .copy-btn {
+            transition: color 0.2s ease;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 sm:p-12 relative w-full overflow-hidden">
+    
+    <!-- Top Left -->
+    <div class="absolute top-8 left-8 nav-text hidden sm:block">
+        <p>trạng thái máy chủ</p>
+        <p id="system-status" class="font-medium text-gray-500">đang rảnh (bạn dán link vào đi)</p>
+    </div>
+
+    <!-- Top Right -->
+    <div class="absolute top-8 right-8 nav-text">
+        <span class="mono-text font-bold text-gray-700 hover-underline">trích xuất id facebook</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="max-w-2xl w-full text-left space-y-6 fade-in">
+        <p class="leading-relaxed text-[15px] sm:text-base">
+            chào bạn, đây là công cụ giúp bạn lấy được Post ID từ các đường link bài viết trên facebook (hỗ trợ mượt mà các link dạng share/p, reel, video, group, photo...).
+        </p>
+        
+        <p class="leading-relaxed text-[15px] sm:text-base">
+            hệ thống sẽ tự động quét ID từ cấu trúc link của bạn. nếu facebook ẩn mất ID, nó sẽ ngầm truy cập vào bài viết để lấy ID tận gốc bên trong mã nguồn, nên yên tâm là chuẩn xác nha.
+        </p>
+
+        <p class="leading-relaxed text-[15px] sm:text-base">
+            bây giờ bạn cứ <span class="font-semibold hover-underline">dán link bài viết</span> vào ô dưới đây là xong. ngoài ra, nếu bạn cần lấy ID cho nhiều link cùng một lúc thì chuyển qua <a href="/batch" class="font-bold text-gray-900 hover-underline">chức năng tải file lên nhé</a>.
+        </p>
+
+        <!-- Input area -->
+        <div class="mt-10 mb-2">
+            <input type="text" id="fb-url" class="input-minimal" placeholder="https://www.facebook.com/share/p/..." autocomplete="off" spellcheck="false">
+        </div>
+
+        <!-- Result area -->
+        <div class="status-container mono-text text-[13px] sm:text-sm mt-4 tracking-tight" id="result-container">
+            <!-- Dynamic content goes here -->
+        </div>
+    </div>
+
+    <!-- Bottom Left -->
+    <div class="absolute bottom-8 left-8 nav-text hidden sm:block">
+        <p>- thiết kế bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-700">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">báo lỗi (issues)</a>.</p>
+    </div>
+
+    <!-- Bottom Right -->
+    <div class="absolute bottom-8 right-8 nav-text hidden sm:block">
+        <p id="bottom-status">chưa có dữ liệu. [ chờ link ]</p>
+    </div>
+
+    <script>
+        const inputElement = document.getElementById('fb-url');
+        const statusText = document.getElementById('system-status');
+        const bottomStatusText = document.getElementById('bottom-status');
+        const resultContainer = document.getElementById('result-container');
+        let typingTimer;
+        const doneTypingInterval = 600; // 600ms debounce
+
+        inputElement.addEventListener('input', function(e) {
+            clearTimeout(typingTimer);
+            const url = e.target.value.trim();
+            
+            if (url === '') {
+                resetUI();
+                return;
+            }
+
+            statusText.innerText = 'đang phân tích...';
+            statusText.className = 'font-medium text-blue-500';
+            bottomStatusText.innerText = 'đang đọc dữ liệu. [ chờ một chút ]';
+            resultContainer.innerHTML = '<span class="pulse-text text-gray-500">đang phân tích tín hiệu...</span>';
+
+            typingTimer = setTimeout(() => {
+                processExtraction(url);
+            }, doneTypingInterval);
+        });
+
+        async function processExtraction(url) {
+            statusText.innerText = 'đang trích xuất...';
+            statusText.className = 'font-medium text-orange-500 pulse-text';
+            bottomStatusText.innerText = 'đang gọi máy chủ. [ xin chờ ]';
+            resultContainer.innerHTML = '<span class="pulse-text text-orange-500">hệ thống đang quét nội dung...</span>';
+            
+            try {
+                const response = await fetch('/api/extract', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    statusText.innerText = 'đã lấy được id';
+                    statusText.className = 'font-medium text-green-600';
+                    bottomStatusText.innerText = 'đã hoàn tất. [ xong ]';
+                    resultContainer.innerHTML = `
+                        <div class="text-green-600 font-bold mb-2">✔ hệ thống quét thành công</div>
+                        <div class="space-y-1 relative">
+                            <div><span class="text-gray-400">cách thức :</span> <span class="text-gray-600 pl-1">[${data.method}]</span></div>
+                            <div class="flex items-center">
+                                <span class="text-gray-400">id bài viết:</span> 
+                                <span class="font-bold text-black text-base select-all pl-2 cursor-text" title="Bôi đen để copy">${data.post_id}</span>
+                                <span class="text-gray-400 text-xs ml-2 cursor-pointer copy-btn hover:text-black font-semibold" id="copy-btn" onclick="copyToClipboard('${data.post_id}')">(copy)</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    statusText.innerText = 'lỗi không tìm thấy';
+                    statusText.className = 'font-medium text-red-500';
+                    bottomStatusText.innerText = 'dữ liệu hỏng. [ thất bại ]';
+                    resultContainer.innerHTML = `
+                        <div class="text-red-500 font-bold mb-1">✘ không phân tích được id</div>
+                        <div class="text-gray-500">${data.error || 'link đã chết hoặc nằm trong nhóm kín'}</div>
+                    `;
+                }
+            } catch (error) {
+                statusText.innerText = 'lỗi đường truyền';
+                statusText.className = 'font-medium text-red-500';
+                bottomStatusText.innerText = 'máy chủ không phản hồi. [ lỗi ]';
+                resultContainer.innerHTML = `<span class="text-red-500 font-medium">✘ lỗi kết nối mất rồi</span>`;
+            }
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                const copyBtn = document.getElementById('copy-btn');
+                if(copyBtn) {
+                    copyBtn.innerText = '(đã copy!)';
+                    copyBtn.className = 'text-green-500 text-xs ml-2 font-bold select-none';
+                    setTimeout(() => {
+                        if(copyBtn.innerText === '(đã copy!)') {
+                            copyBtn.innerText = '(copy)';
+                            copyBtn.className = 'text-gray-400 text-xs ml-2 cursor-pointer copy-btn hover:text-black font-semibold select-none';
+                        }
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Không thể tự động copy', err);
+            }
+        }
+
+        function resetUI() {
+            statusText.innerText = 'đang rảnh (bạn dán link vào đi)';
+            statusText.className = 'font-medium text-gray-500';
+            bottomStatusText.innerText = 'chưa có dữ liệu. [ chờ link ]';
+            resultContainer.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
