@@ -12,6 +12,10 @@ def index():
 def batch():
     return render_template('batch.html')
 
+@app.route('/api-docs')
+def api_docs():
+    return render_template('docs.html')
+
 @app.route('/api/extract', methods=['POST'])
 def extract():
     """
