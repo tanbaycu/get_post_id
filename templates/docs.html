@@ -2,116 +2,72 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tài liệu API (Dành cho Developer)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hệ sinh thái Dự án - tanbaycu</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', 'Roboto', sans-serif;
-            background-color: #ffffff;
-            color: #2c2c2c;
-            overflow-x: hidden;
-        }
-        
-        ::selection {
-            background-color: #e2e8f0;
-        }
-
-        .nav-text {
-            color: #888888;
-            font-size: 0.85rem;
-            letter-spacing: 0.03em;
-        }
-
-        .mono-text {
-            font-family: monospace;
-        }
-
-        .hover-underline {
-            position: relative;
-            display: inline-block;
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        .hover-underline::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: currentColor;
-            transform: scaleX(0);
-            transform-origin: bottom left;
-            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        
-        .hover-underline:hover::after {
-            transform: scaleX(1);
-        }
-
-        .fade-in {
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .code-block {
-            background-color: #f9fafb;
-            border-left: 2px solid #e5e7eb;
-            padding: 1rem;
-            font-size: 0.85rem;
-            overflow-x: auto;
-            white-space: pre;
-            margin-top: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        @media (max-width: 639px) {
-            body { min-height: 100dvh; }
-        }
+        body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+        .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; line-height: 1.4; }
+        .mono-text { font-family: monospace; }
+        .hover-underline { position: relative; display: inline-block; text-decoration: none; color: inherit; }
+        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .hover-underline:hover::after { transform: scaleX(1); }
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col sm:items-center sm:justify-start p-6 sm:p-12 sm:pt-24 relative w-full overflow-x-hidden">
-    
+<body class="min-h-screen flex flex-col p-8 sm:p-12 relative w-full overflow-x-hidden md:items-center">
+
     <!-- Header -->
-    <div class="w-full flex justify-between items-start nav-text sm:absolute sm:top-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mb-10 sm:mb-0 z-10">
-        <div class="pointer-events-auto">
-            <p>trạng thái máy chủ</p>
-            <p class="font-medium text-red-500 line-through">api đang hoạt động</p>
+    <div class="flex flex-col md:flex-row md:justify-between mb-10 w-full max-w-4xl nav-text border-b border-gray-100 pb-6 md:pb-4">
+        <div class="flex flex-col items-start md:w-1/2">
+            <p class="mb-1">hệ sinh thái công cụ</p>
+            <p class="font-medium text-gray-500 text-sm">thông tin dự án liên kết</p>
         </div>
-        <div class="pointer-events-auto text-right">
-            <span class="mono-text font-bold text-gray-700 sm:mr-0 inline-block line-through">tài liệu api (developers)</span>
+        <div class="flex flex-col items-start mt-6 md:mt-0 md:items-end md:w-1/2">
+            <span class="mono-text font-bold text-gray-800 hover-underline uppercase tracking-wider text-[15px]">
+                <a href="/">« quay lại trang chủ</a>
+            </span>
         </div>
     </div>
 
-    <!-- Main Content Area -->
-    <div class="max-w-3xl w-full flex flex-col flex-grow sm:flex-grow-0 text-left space-y-4 fade-in pb-16 sm:pb-0">
-        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-4">
-            <p class="font-bold text-red-700">CẢNH BÁO: TÍNH NĂNG API ĐÃ BỊ TẠM KHÓA</p>
-            <p class="text-sm text-red-600 mt-1">Hệ thống đã triển khai Author Token ẩn để chống lạm dụng, đánh cắp băng thông và bảo vệ tài nguyên máy chủ. Bạn không thể gọi API từ bên ngoài nữa.</p>
+    <!-- Main Content -->
+    <div class="flex-1 w-full max-w-4xl text-left space-y-8 fade-in">
+        
+        <p class="leading-loose text-[1rem] md:text-[1.15rem] text-gray-800 tracking-wide">
+            chào bạn, hiện tại tài liệu open api của công cụ trích xuất post id đã được <b>tạm đóng</b> để phục vụ bảo mật nội bộ và chống đánh cắp dữ liệu. 
+        </p>
+        
+        <div class="bg-gray-50 border border-gray-200 p-6 md:p-8 rounded-lg mt-8 mb-8">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 font-mono tracking-tight">>> Dự án liên quan: Buff Share Facebook</h2>
+            <p class="leading-relaxed text-[1rem] text-gray-700 tracking-wide mb-6">
+                nếu bạn đang tìm kiếm một công cụ để tích hợp với webapp này nhằm xây dựng một dây chuyền tự động hóa, xin giới thiệu <span class="font-bold text-black border-b border-black">buffsharefacebook</span>. dự án này có thể đọc id trực tiếp từ đây để đẩy tương tác và buff lượt chia sẻ một cách hoàn toàn tự động.
+            </p>
+            
+            <ul class="space-y-3 nav-text text-gray-600 mb-8 list-none">
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> tự động nhận diện id chuẩn xác</li>
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> cơ chế chia sẻ không bị chặn (anti-spam)</li>
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> kiến trúc nhẹ, dễ dàng deploy nội bộ</li>
+            </ul>
+
+            <a href="https://github.com/tanbaycu/buffsharefacebook" target="_blank" class="inline-block border-2 border-gray-900 text-gray-900 font-bold px-6 py-3 uppercase tracking-widest text-sm hover:bg-gray-900 hover:text-white transition-colors duration-300">
+                mở repo github
+            </a>
         </div>
 
-        <p class="leading-relaxed text-[15px] sm:text-base text-gray-500 pb-2">
-            vui lòng <a href="/" class="hover-underline text-gray-800 font-bold">quay về trang chủ</a> để sử dụng công cụ giao diện bình thường.
+        <p class="leading-loose text-[1rem] text-gray-500 tracking-wide">
+            mọi vấn đề về việc thiết lập tích hợp giữa 2 dự án, vui lòng tạo <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="font-bold text-gray-800 hover-underline">issue</a> để trao đổi cụ thể.
         </p>
+
     </div>
 
     <!-- Footer -->
-    <div class="w-full flex justify-between items-end nav-text sm:absolute sm:bottom-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mt-auto pt-4 border-t border-gray-100 sm:border-transparent z-10">
-        <div class="pointer-events-auto max-w-[60%] sm:max-w-none text-xs sm:text-[0.85rem]">
-            <p>- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-700">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">issues</a></p>
-        </div>
-        <div class="pointer-events-auto text-right text-xs sm:text-[0.85rem]">
-            <p class="text-red-500">[ api locked ]</p>
-        </div>
+    <div class="mt-8 pt-8 pb-4 nav-text flex flex-col items-center sm:items-start md:flex-row md:justify-between gap-4 border-t border-gray-100 text-center sm:text-left w-full max-w-4xl">
+         <p>
+            - phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a>
+         </p>
+         <p class="mt-2 sm:mt-0 text-gray-400">api documentation module [ closed ]</p>
     </div>
 
 </body>
