@@ -3,11 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- SEO -->
-    <title>Lấy FB ID - Web App (Phát triển bởi tanbaycu)</title>
-    <meta name="description" content="Công cụ trích xuất Post ID tự động từ link Facebook. Chính xác 100%.">
-    <meta name="keywords" content="lấy fb id, trích xuất facebook id">
+    <!-- KHÓA MỤC TIÊU SEO XẾP HẠNG CAO TRÊN VERCEL DÀNH CHO: "lấy id post fb" & "tanbaycu" -->
+    <title>Lấy ID Post FB - Công cụ trích xuất đỉnh cao từ tanbaycu</title>
+    <meta name="description" content="Click vào đây để Lấy ID Post FB chuẩn xác nhất. Hệ thống tự quét giải mã link Facebook đỉnh cao do tanbaycu độc quyền tối ưu và phát triển.">
+    <meta name="keywords" content="lấy id post fb, tanbaycu, lấy id fb, trích xuất facebook id, lay post id fb, tool lấy id facebook, get fb id">
     <meta name="author" content="tanbaycu">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+    
+    <!-- Schema.org đánh dấu cho tổ chức thông tin trên Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Lấy ID Post FB",
+      "url": "https://tanbaycu-fb-id.vercel.app/",
+      "author": {
+        "@type": "Person",
+        "name": "tanbaycu",
+        "url": "https://github.com/tanbaycu"
+      },
+      "description": "Công cụ web tự động lấy id post fb đỉnh cao, không bị lỗi cấu trúc link mượt mà nhất thị trường do tanbaycu sáng tạo.",
+      "applicationCategory": "UtilitiesApplication"
+    }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -37,8 +56,8 @@
     </div>
 
     <div class="absolute top-10 right-10 nav-text flex flex-col items-end z-10">
-        <span class="mono-text font-bold text-gray-800 hover-underline lang-vi text-lg">trích xuất facebook id</span>
-        <span class="mono-text font-bold text-gray-800 hover-underline lang-en hidden text-lg">facebook id extractor</span>
+        <h1 class="mono-text font-bold text-gray-800 hover-underline lang-vi text-lg">lấy id post fb</h1>
+        <h1 class="mono-text font-bold text-gray-800 hover-underline lang-en hidden text-lg">facebook id extractor</h1>
         <span class="cursor-pointer text-gray-400 hover:text-black font-semibold mt-2 text-xs uppercase lang-vi tracking-widest bg-gray-50 px-2 py-1 rounded" onclick="toggleLang()">[ Switch to EN ]</span>
         <span class="cursor-pointer text-gray-400 hover:text-black font-semibold mt-2 text-xs uppercase lang-en hidden tracking-widest bg-gray-50 px-2 py-1 rounded" onclick="toggleLang()">[ Đổi sang TV ]</span>
     </div>
@@ -55,8 +74,8 @@
     <!-- MAIN CONTENT (TYPOGRAPHY BOLD & LARGE) -->
     <div class="max-w-3xl w-full text-left space-y-8 fade-in">
         <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">chào bạn, đây là công cụ giúp bạn lấy được Post ID từ các đường link bài viết trên facebook (hỗ trợ mượt mà các link dạng share/p, reel, video, group, photo...).</span>
-            <span class="lang-en hidden">hello, this minimalist tool extracts the Post ID from any facebook post link (seamlessly supporting share/p, reel, video, group, photo...).</span>
+            <span class="lang-vi">chào bạn, nếu bạn đang tìm kiếm phương pháp <strong>lấy id post fb</strong> tối thượng, đây chính là cỗ máy độc quyền do <strong>tanbaycu</strong> thiết kế. hỗ trợ mượt mà bóc tách url share/p, reel, video, photo...</span>
+            <span class="lang-en hidden">hello, if you're looking for an optimal tool to extract facebook post IDs, this engineering piece by <strong>tanbaycu</strong> seamlessly parses share/p, reel, video, photo links...</span>
         </p>
         
         <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">

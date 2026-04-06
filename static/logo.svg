@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+    <!-- Minimalist square with extraction brackets/arrow representing "Find Facebook ID" -->
+    <rect x="15" y="15" width="70" height="70" stroke="#1f2937" stroke-width="8" rx="12" />
+    <path d="M40 33 L50 43 L60 33" stroke="#1f2937" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M50 43 L50 62" stroke="#1f2937" stroke-width="6" stroke-linecap="round" />
+    <line x1="32" y1="67" x2="68" y2="67" stroke="#1f2937" stroke-width="8" stroke-linecap="round" />
+</svg>
