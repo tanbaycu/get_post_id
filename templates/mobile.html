@@ -22,6 +22,9 @@
         .input-minimal { border: none; outline: none; border-bottom: 2px solid #e0e0e0; width: 100%; padding: 12px 0; font-size: 1.15rem; background: transparent; transition: border-bottom-color 0.3s ease; color: #1a1a1a; border-radius: 0; }
         .input-minimal:focus { border-bottom-color: #1a1a1a; }
         .input-minimal::placeholder { color: #a0a0a0; font-weight: 400; font-size: 1.05rem; }
+        .btn-submit { display: inline-block; background: none; border: none; outline: none; cursor: pointer; font-family: inherit; font-size: 0.95rem; font-weight: 700; color: #1a1a1a; letter-spacing: 0.08em; padding: 0.3rem 0; position: relative; transition: opacity 0.2s; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+        .btn-submit::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; background: #1a1a1a; transform: scaleX(1); transform-origin: left; transition: transform 0.3s; }
+        .btn-submit:active { opacity: 0.5; }
         .pulse-text { animation: pulse-op 1.5s ease-in-out infinite; }
         @keyframes pulse-op { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
         .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -67,13 +70,17 @@
         </p>
 
         <p class="leading-loose text-[1rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">bây giờ bạn cứ <span class="font-semibold hover-underline whitespace-nowrap">dán link bài viết</span> vào ô dưới đây. ngoài ra, bạn có thể tham khảo <a href="/batch" class="font-bold text-blue-600 hover-underline whitespace-nowrap">chế độ tải file</a> hoặc <a href="/api-docs" class="font-bold text-gray-800 hover-underline whitespace-nowrap">tài liệu api</a>.</span>
-            <span class="lang-en hidden">simply <span class="font-semibold hover-underline whitespace-nowrap">paste your post link</span> below. alternatively, use <a href="/batch" class="font-bold text-blue-600 hover-underline whitespace-nowrap">batch mode</a> or read our <a href="/api-docs" class="font-bold text-gray-800 hover-underline whitespace-nowrap">api docs</a>.</span>
+            <span class="lang-vi">bây giờ bạn cứ <span class="font-semibold hover-underline whitespace-nowrap">dán link bài viết</span> vào ô dưới đây. ngoài ra, bạn có thể <a href="/find-uid" class="font-bold text-gray-900 hover-underline whitespace-nowrap">tìm uid cá nhân/page</a>, tham khảo <a href="/batch" class="font-bold text-blue-600 hover-underline whitespace-nowrap">chế độ tải file</a> hoặc <a href="/api-docs" class="font-bold text-gray-500 hover-underline whitespace-nowrap">tài liệu api</a>.</span>
+            <span class="lang-en hidden">simply <span class="font-semibold hover-underline whitespace-nowrap">paste your post link</span> below. you can also <a href="/find-uid" class="font-bold text-gray-900 hover-underline whitespace-nowrap">find uid</a>, use <a href="/batch" class="font-bold text-blue-600 hover-underline whitespace-nowrap">batch mode</a> or read our <a href="/api-docs" class="font-bold text-gray-500 hover-underline whitespace-nowrap">api docs</a>.</span>
         </p>
 
-        <!-- Input area -->
+        <!-- Input area + Submit Button -->
         <div class="mt-8 mb-4">
             <input type="text" id="fb-url" class="input-minimal" placeholder="https://www.facebook.com/share/p/..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <div class="mt-4">
+                <button class="btn-submit lang-vi" onclick="submitExtract()">[ gửi liên kết ]</button>
+                <button class="btn-submit lang-en hidden" onclick="submitExtract()">[ submit link ]</button>
+            </div>
         </div>
 
         <!-- Result area -->
@@ -115,7 +122,8 @@
                     copyBtn: "(copy nha)",
                     failOk: "✘ không phân tích được id",
                     failDes: "link đã chết hoặc nằm trong nhóm kín",
-                    errSrv: "✘ lỗi kết nối với máy chủ API"
+                    errSrv: "✘ lỗi kết nối với máy chủ API",
+                    errRateLimit: "quá nhiều yêu cầu API. vui lòng thử lại sau 1 phút."
                 }
             },
             en: {
@@ -137,7 +145,8 @@
                     copyBtn: "(copy)",
                     failOk: "✘ failed to analyze id",
                     failDes: "link is dead or points to a private group",
-                    errSrv: "✘ error connecting to backend API"
+                    errSrv: "✘ error connecting to backend API",
+                    errRateLimit: "too many API requests. please try again in 1 minute."
                 }
             }
         };
@@ -179,7 +188,8 @@
                         </div>
                     </div>`;
             } else if (currentState === 'fail') {
-                resCont.innerHTML = `<div class="text-red-500 font-bold mb-2 text-lg">${loc.failOk}</div><div class="text-gray-600 text-base border-l-2 border-red-500 pl-3">${lastData.error || loc.failDes}</div>`;
+                const failMsg = (lastData && lastData.error && lastData.error.includes("Quá nhiều")) ? loc.errRateLimit : loc.failDes;
+                resCont.innerHTML = `<div class="text-red-500 font-bold mb-2 text-lg">${loc.failOk}</div><div class="text-gray-600 text-base border-l-2 border-red-500 pl-3">${failMsg}</div>`;
             } else if (currentState === 'err') {
                 resCont.innerHTML = `<span class="text-red-500 font-medium text-lg">${loc.errSrv}</span>`;
             }

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Hệ sinh thái Dự án - tanbaycu</title>
+    <title>Tài liệu API Hệ thống - tanbaycu</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
         .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; line-height: 1.4; }
@@ -15,6 +15,10 @@
         .hover-underline:hover::after { transform: scaleX(1); }
         .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .req-box { background-color: #fafafa; border: 1px solid #f0f0f0; border-radius: 6px; padding: 1.5rem; word-break: break-all; }
+        .endpoint-title { font-weight: 700; font-size: 1.25rem; color: #111; letter-spacing: -0.02em; display: flex; align-items: center; }
+        .method-badge { font-family: monospace; font-weight: bold; background: #000; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; margin-right: 12px; }
+        .status-badge { font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; border: 1px solid currentColor;}
     </style>
 </head>
 <body class="min-h-screen flex flex-col p-8 sm:p-12 relative w-full overflow-x-hidden md:items-center">
@@ -22,53 +26,375 @@
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:justify-between mb-10 w-full max-w-4xl nav-text border-b border-gray-100 pb-6 md:pb-4">
         <div class="flex flex-col items-start md:w-1/2">
-            <p class="mb-1">hệ sinh thái công cụ</p>
-            <p class="font-medium text-gray-500 text-sm">thông tin dự án liên kết</p>
+            <p class="mb-1 lang-vi">tài liệu hệ thống</p>
+            <p class="mb-1 lang-en hidden">system documentation</p>
+            <p class="font-medium text-gray-500 text-sm lang-vi">open api integration</p>
+            <p class="font-medium text-gray-500 text-sm lang-en hidden">open api integration</p>
         </div>
         <div class="flex flex-col items-start mt-6 md:mt-0 md:items-end md:w-1/2">
             <span class="mono-text font-bold text-gray-800 hover-underline uppercase tracking-wider text-[15px]">
-                <a href="/">« quay lại trang chủ</a>
+                <a href="/" class="lang-vi">« quay lại trang chủ</a>
+                <a href="/" class="lang-en hidden">« back to home</a>
             </span>
         </div>
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 w-full max-w-4xl text-left space-y-8 fade-in">
+    <div class="flex-1 w-full max-w-4xl text-left space-y-12 fade-in">
         
-        <p class="leading-loose text-[1rem] md:text-[1.15rem] text-gray-800 tracking-wide">
-            chào bạn, hiện tại tài liệu open api của công cụ trích xuất post id đã được <b>tạm đóng</b> để phục vụ bảo mật nội bộ và chống đánh cắp dữ liệu. 
-        </p>
+        <div>
+            <p class="leading-loose text-[1rem] md:text-[1.15rem] text-gray-800 tracking-wide lang-vi">
+                chào bạn, đây là tài liệu hướng dẫn <span class="font-bold border-b-2 border-black">Open API</span> của công cụ. bạn có thể gửi HTTP POST request trực tiếp đến máy chủ của chúng tôi để xây dựng hệ thống tự động hóa của riêng bạn. 
+                <br><br><b>không yêu cầu tài khoản</b>. mọi phiên gọi lệnh đều được bảo vệ bởi cơ chế chống lạm dụng giới hạn IP kết hợp cùng <strong>Public Token</strong> theo phiên.
+            </p>
+            <p class="leading-loose text-[1rem] md:text-[1.15rem] text-gray-800 tracking-wide lang-en hidden">
+                hello, this is the <span class="font-bold border-b-2 border-black">Open API</span> documentation. you are welcome to send HTTP POST requests directly to our servers to build your own automation pipelines.
+                <br><br><b>no account registration required</b>. every request is protected by a dual-layer IP rate-limiting and session-based <strong>Public Token</strong> framework.
+            </p>
+        </div>
         
-        <div class="bg-gray-50 border border-gray-200 p-6 md:p-8 rounded-lg mt-8 mb-8">
-            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 font-mono tracking-tight">>> Dự án liên quan: Buff Share Facebook</h2>
-            <p class="leading-relaxed text-[1rem] text-gray-700 tracking-wide mb-6">
+        <!-- Token Generator Area -->
+        <div class="bg-gray-50 border-l-4 border-black p-6 md:p-8 rounded-r-lg mt-8 mb-12 shadow-sm">
+            <h3 class="font-bold text-gray-900 text-xl md:text-2xl mb-3 font-mono tracking-tight lang-vi">>> Xác thực API (Token Authentication)</h3>
+            <h3 class="font-bold text-gray-900 text-xl md:text-2xl mb-3 font-mono tracking-tight lang-en hidden">>> API Authentication Token</h3>
+            
+            <p class="leading-relaxed text-[0.95rem] md:text-[1rem] text-gray-700 tracking-wide mb-6 lang-vi">
+                Để chống lại việc lạm dụng máy chủ phân rã ID, mọi request ngoại vi đều cần một <strong>Public Token</strong> hợp lệ đính kèm trong Header. Bạn có thể khởi tạo một token miễn phí ngay tại đây mà không mất công đăng ký phức tạp. Token sẽ gắn liền với trình duyệt của bạn.
+            </p>
+            <p class="leading-relaxed text-[0.95rem] md:text-[1rem] text-gray-700 tracking-wide mb-6 lang-en hidden">
+                To prevent ID resolver exploitation, all external API hits require a valid <strong>Public Token</strong> wrapped inside the Request Header. You can generate one below instantly. This token binds directly to your local session properties.
+            </p>
+
+            <div id="token-generator-box" class="flex flex-col sm:flex-row items-center gap-4">
+                <button id="btn-gen-vi" onclick="generatePublicToken()" class="bg-black text-white hover:bg-gray-800 font-bold px-6 py-3 rounded transition-colors text-sm uppercase tracking-widest lang-vi w-full sm:w-auto">[ tạo token truy cập ]</button>
+                <button id="btn-gen-en" onclick="generatePublicToken()" class="bg-black text-white hover:bg-gray-800 font-bold px-6 py-3 rounded transition-colors text-sm uppercase tracking-widest lang-en hidden w-full sm:w-auto">[ generate token ]</button>
+                <div id="token-status" class="text-sm font-semibold text-gray-500 opacity-0 transition-opacity duration-300"></div>
+            </div>
+            
+            <div id="token-display-box" class="hidden mt-6 bg-white border border-gray-300 p-2 rounded flex justify-between items-center shadow-inner">
+                <input type="text" id="token-value" readonly class="w-full bg-transparent border-none outline-none font-mono text-green-700 text-sm md:text-base font-bold px-3 select-all" value="" onclick="this.select()">
+                <button id="btn-copy-token" class="text-xs uppercase font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 hover:text-black cursor-pointer px-4 py-2 rounded transition whitespace-nowrap ml-2" onclick="copyToken()">Copy</button>
+            </div>
+        </div>
+        
+        <!-- API 1: Extract Post ID -->
+        <div class="space-y-4">
+            <div class="endpoint-title">
+                <span class="method-badge">POST</span> <span class="font-mono">/api/extract</span>
+            </div>
+            
+            <div class="req-box space-y-4 text-[0.95rem] text-gray-700">
+                <p class="lang-vi"><strong>◆ Mô tả:</strong> Phân tích URL và trích xuất ID Bài Viết Facebook gốc.</p>
+                <p class="lang-en hidden"><strong>◆ Description:</strong> Resolves standard or encrypted URLs into the native Facebook Post ID.</p>
+                
+                <p class="lang-vi"><span class="status-badge text-orange-500">LIMIT</span> Tối đa <strong>30 requests</strong> / phút / IP.</p>
+                <p class="lang-en hidden"><span class="status-badge text-orange-500">LIMIT</span> Maximum <strong>30 requests</strong> / minute / IP.</p>
+
+                <div>
+                    <p class="font-semibold text-black mb-1 lang-vi">Header yêu cầu:</p>
+                    <p class="font-semibold text-black mb-1 lang-en hidden">Required Header:</p>
+                    <pre class="bg-gray-50 border border-gray-200 p-3 rounded text-sm font-mono text-gray-800">X-API-Token: &lt;Public Token của bạn&gt;</pre>
+                </div>
+
+                <div>
+                    <p class="font-semibold text-black mb-1">Payload (JSON):</p>
+                    <pre class="bg-white border border-gray-200 p-3 rounded text-sm font-mono text-blue-800">{
+  "url": "https://www.facebook.com/share/p/..."
+}</pre>
+                </div>
+                <div>
+                    <p class="font-semibold text-black mb-1 lang-vi">Phản hồi thành công:</p>
+                    <p class="font-semibold text-black mb-1 lang-en hidden">Success Response:</p>
+                    <pre class="bg-white border border-gray-200 p-3 rounded text-sm font-mono text-green-700">{
+  "success": true,
+  "post_id": "123456789...",
+  "method": "api_resolver"
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- API 2: Find UID -->
+        <div class="space-y-4">
+            <div class="endpoint-title">
+                <span class="method-badge">POST</span> <span class="font-mono">/api/find_uid</span>
+            </div>
+            
+            <div class="req-box space-y-4 text-[0.95rem] text-gray-700">
+                <p class="lang-vi"><strong>◆ Mô tả:</strong> Dịch URL trang cá nhân/fanpage/group thành mã UID định danh.</p>
+                <p class="lang-en hidden"><strong>◆ Description:</strong> Maps any vanity profile/page/group URL into its root UID.</p>
+                
+                <p class="lang-vi"><span class="status-badge text-orange-500">LIMIT</span> Tối đa <strong>15 requests</strong> / phút / IP.</p>
+                <p class="lang-en hidden"><span class="status-badge text-orange-500">LIMIT</span> Maximum <strong>15 requests</strong> / minute / IP.</p>
+
+                <div>
+                    <p class="font-semibold text-black mb-1 lang-vi">Header yêu cầu:</p>
+                    <p class="font-semibold text-black mb-1 lang-en hidden">Required Header:</p>
+                    <pre class="bg-gray-50 border border-gray-200 p-3 rounded text-sm font-mono text-gray-800">X-API-Token: &lt;Public Token của bạn&gt;</pre>
+                </div>
+
+                <div>
+                    <p class="font-semibold text-black mb-1">Payload (JSON):</p>
+                    <pre class="bg-white border border-gray-200 p-3 rounded text-sm font-mono text-blue-800">{
+  "url": "https://www.facebook.com/tanbaycu.kaiser/"
+}</pre>
+                </div>
+                <div>
+                    <p class="font-semibold text-black mb-1 lang-vi">Phản hồi thành công:</p>
+                    <p class="font-semibold text-black mb-1 lang-en hidden">Success Response:</p>
+                    <pre class="bg-white border border-gray-200 p-3 rounded text-sm font-mono text-green-700">{
+  "success": true,
+  "uid": "10006766...",
+  "name": "Trần Minh Tân",
+  "method": "api_resolver"
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Response standard -->
+        <div class="space-y-4 border-t border-gray-200 pt-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-2 lang-vi">Chuẩn cấu trúc lỗi (Error Handling)</h3>
+            <h3 class="font-bold text-gray-900 text-lg mb-2 lang-en hidden">Standard Error Handling</h3>
+            <div class="req-box space-y-4 text-[0.95rem] text-gray-700">
+                <p class="lang-vi">Trong trường hợp máy chủ không thể xử lý hoặc vượt quá giới hạn rate limit, kết quả trả về sẽ mang cờ <code>success: false</code> kèm thông báo <code>error</code>.</p>
+                <p class="lang-en hidden">If the engine fails to resolve the ID or your IP hits the rate limit wall, the payload will contain <code>success: false</code> with an <code>error</code> trace.</p>
+                <pre class="bg-white border border-red-100 p-3 rounded text-sm font-mono text-red-600">{
+  "success": false,
+  "error": "Quá nhiều yêu cầu. Vui lòng thử lại sau 1 phút."
+}</pre>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="space-y-4 border-t border-gray-200 pt-8" id="code-examples">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-4 gap-4">
+                <div>
+                    <h3 class="font-bold text-gray-900 text-lg lang-vi">Mã mẫu tích hợp (Code Examples)</h3>
+                    <h3 class="font-bold text-gray-900 text-lg lang-en hidden">Integration Examples</h3>
+                </div>
+                
+                <div class="flex gap-2 bg-gray-100 p-1 rounded w-max">
+                    <button onclick="switchTab('tab-python')" id="btn-python" class="text-xs font-bold px-4 py-1.5 bg-black text-white rounded transition-all">Python</button>
+                    <button onclick="switchTab('tab-node')" id="btn-node" class="text-xs font-bold px-4 py-1.5 bg-transparent text-gray-600 hover:text-black rounded transition-all">Node.js</button>
+                    <button onclick="switchTab('tab-curl')" id="btn-curl" class="text-xs font-bold px-4 py-1.5 bg-transparent text-gray-600 hover:text-black rounded transition-all">cURL</button>
+                </div>
+            </div>
+
+            <div class="req-box relative group p-0 overflow-hidden bg-gray-900 border-none shadow-lg">
+                <!-- Python Tab -->
+                <div id="tab-python" class="code-tab p-5 block">
+<pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
+<span class="text-pink-400">import</span> requests
+
+url = <span class="text-green-400">"http://localhost:3000/api/extract"</span>
+headers = {
+    <span class="text-green-400">"X-API-Token"</span>: <span class="text-green-400">"tbc_pub_your_token_here"</span>,
+    <span class="text-green-400">"Content-Type"</span>: <span class="text-green-400">"application/json"</span>
+}
+data = {
+    <span class="text-green-400">"url"</span>: <span class="text-green-400">"https://www.facebook.com/share/p/..."</span>
+}
+
+response = requests.post(url, json=data, headers=headers)
+<span class="text-blue-400">print</span>(response.json())
+</pre>
+                </div>
+
+                <!-- Node.js Tab -->
+                <div id="tab-node" class="code-tab p-5 hidden">
+<pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
+<span class="text-pink-400">const</span> fetch = require(<span class="text-green-400">'node-fetch'</span>);
+
+<span class="text-pink-400">const</span> targetUrl = <span class="text-green-400">'http://localhost:3000/api/extract'</span>;
+<span class="text-pink-400">const</span> payload = { url: <span class="text-green-400">'https://www.facebook.com/share/p/...'</span> };
+
+fetch(targetUrl, {
+    method: <span class="text-green-400">'POST'</span>,
+    headers: {
+        <span class="text-green-400">'Content-Type'</span>: <span class="text-green-400">'application/json'</span>,
+        <span class="text-green-400">'X-API-Token'</span>: <span class="text-green-400">'tbc_pub_your_token_here'</span>
+    },
+    body: JSON.stringify(payload)
+})
+.then(res => res.json())
+.then(data => console.log(data));
+</pre>
+                </div>
+                
+                <!-- cURL Tab -->
+                <div id="tab-curl" class="code-tab p-5 hidden">
+<pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
+curl -X POST http://localhost:3000/api/extract \
+  -H <span class="text-green-400">"Content-Type: application/json"</span> \
+  -H <span class="text-green-400">"X-API-Token: tbc_pub_your_token_here"</span> \
+  -d <span class="text-green-400">'{"url": "https://www.facebook.com/share/p/..."}'</span>
+</pre>
+                </div>
+
+                <!-- Copy button overlay -->
+                <button onclick="copySnippet()" id="btn-copy-code" class="absolute top-3 right-3 bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-all">Copy Code</button>
+            </div>
+        </div>
+
+        <!-- Related Project -->
+        <div class="bg-gray-50 border border-gray-200 p-6 md:p-8 rounded-lg mt-12 mb-8">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 font-mono tracking-tight lang-vi">>> Dự án liên quan: Buff Share Facebook</h2>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 font-mono tracking-tight lang-en hidden">>> Related Project: Facebook Share Bot</h2>
+            
+            <p class="leading-relaxed text-[1rem] text-gray-700 tracking-wide mb-6 lang-vi">
                 nếu bạn đang tìm kiếm một công cụ để tích hợp với webapp này nhằm xây dựng một dây chuyền tự động hóa, xin giới thiệu <span class="font-bold text-black border-b border-black">buffsharefacebook</span>. dự án này có thể đọc id trực tiếp từ đây để đẩy tương tác và buff lượt chia sẻ một cách hoàn toàn tự động.
             </p>
+            <p class="leading-relaxed text-[1rem] text-gray-700 tracking-wide mb-6 lang-en hidden">
+                if you are looking for a tool to integrate with this webapp to build an automation pipeline, we introduce <span class="font-bold text-black border-b border-black">buffsharefacebook</span>. this project can parse IDs directly from here to boost interactions and shares completely on auto-pilot.
+            </p>
             
-            <ul class="space-y-3 nav-text text-gray-600 mb-8 list-none">
+            <ul class="space-y-3 nav-text text-gray-600 mb-8 list-none lang-vi">
                 <li class="flex items-center"><span class="mr-3 text-black">◆</span> tự động nhận diện id chuẩn xác</li>
                 <li class="flex items-center"><span class="mr-3 text-black">◆</span> cơ chế chia sẻ không bị chặn (anti-spam)</li>
                 <li class="flex items-center"><span class="mr-3 text-black">◆</span> kiến trúc nhẹ, dễ dàng deploy nội bộ</li>
             </ul>
+            <ul class="space-y-3 nav-text text-gray-600 mb-8 list-none lang-en hidden">
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> auto resolves targets with high accuracy</li>
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> built-in anti-spam processing</li>
+                <li class="flex items-center"><span class="mr-3 text-black">◆</span> lightweight framework, easy to self-host</li>
+            </ul>
 
             <a href="https://github.com/tanbaycu/buffsharefacebook" target="_blank" class="inline-block border-2 border-gray-900 text-gray-900 font-bold px-6 py-3 uppercase tracking-widest text-sm hover:bg-gray-900 hover:text-white transition-colors duration-300">
-                mở repo github
+                <span class="lang-vi">mở repo github</span>
+                <span class="lang-en hidden">open github repo</span>
             </a>
         </div>
 
-        <p class="leading-loose text-[1rem] text-gray-500 tracking-wide">
+        <p class="leading-loose text-[1rem] text-gray-500 tracking-wide lang-vi">
             mọi vấn đề về việc thiết lập tích hợp giữa 2 dự án, vui lòng tạo <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="font-bold text-gray-800 hover-underline">issue</a> để trao đổi cụ thể.
+        </p>
+        <p class="leading-loose text-[1rem] text-gray-500 tracking-wide lang-en hidden">
+            for issues regarding setting up integration between the 2 projects, please open an <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="font-bold text-gray-800 hover-underline">issue</a> on github.
         </p>
 
     </div>
 
     <!-- Footer -->
-    <div class="mt-8 pt-8 pb-4 nav-text flex flex-col items-center sm:items-start md:flex-row md:justify-between gap-4 border-t border-gray-100 text-center sm:text-left w-full max-w-4xl">
+    <div class="mt-16 pt-8 pb-4 nav-text flex flex-col items-center sm:items-start md:flex-row md:justify-between gap-4 border-t border-gray-100 text-center sm:text-left w-full max-w-4xl">
          <p>
-            - phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a>
+            <span class="lang-vi">- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a></span>
+            <span class="lang-en hidden">- developed by <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a></span>
          </p>
-         <p class="mt-2 sm:mt-0 text-gray-400">api documentation module [ closed ]</p>
+         <p class="mt-2 sm:mt-0 text-gray-400">api protocol [ stable ]</p>
     </div>
 
+    <script>
+        let currentLang = localStorage.getItem('fb_tool_lang') || 'vi';
+
+        const tokenValEl = document.getElementById('token-value');
+        const tokenDisplayBoxEl = document.getElementById('token-display-box');
+        const tokenStatusEl = document.getElementById('token-status');
+
+        function updateLangUI() {
+            document.querySelectorAll('.lang-vi').forEach(el => currentLang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+            document.querySelectorAll('.lang-en').forEach(el => currentLang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+            renderTokenButtonText();
+        }
+
+        function renderTokenButtonText() {
+            const hasToken = localStorage.getItem('fb_public_token');
+            if(hasToken) {
+                document.getElementById('btn-gen-vi').innerText = '[ cấp lại token mới ]';
+                document.getElementById('btn-gen-en').innerText = '[ regenerate token ]';
+            }
+        }
+
+        function loadTokenUI() {
+            const savedToken = localStorage.getItem('fb_public_token');
+            if (savedToken) {
+                tokenValEl.value = savedToken;
+                tokenDisplayBoxEl.classList.remove('hidden');
+            }
+        }
+
+        async function generatePublicToken() {
+            tokenStatusEl.innerText = currentLang === 'vi' ? 'Đang phân tích...' : 'Generating...';
+            tokenStatusEl.className = 'text-sm font-semibold text-orange-500 animate-pulse opacity-100 transition-opacity duration-300';
+            try {
+                const response = await fetch('/api/generate_token', { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('fb_public_token', data.token);
+                    tokenValEl.value = data.token;
+                    tokenDisplayBoxEl.classList.remove('hidden');
+                    tokenStatusEl.innerText = currentLang === 'vi' ? 'Khởi tạo thành công!' : 'Success!';
+                    tokenStatusEl.className = 'text-sm font-semibold text-green-600 opacity-100 transition-opacity duration-300';
+                    renderTokenButtonText();
+                } else {
+                    tokenStatusEl.innerText = data.error;
+                    tokenStatusEl.className = 'text-sm font-semibold text-red-500 opacity-100';
+                }
+            } catch (err) {
+                tokenStatusEl.innerText = currentLang === 'vi' ? 'Lỗi kết nối máy chủ.' : 'Server connection failed.';
+                tokenStatusEl.className = 'text-sm font-semibold text-red-500 opacity-100';
+            }
+
+            // Tự ẩn dòng thông báo sau 3s để trả lại UI gọn gàng
+            setTimeout(() => {
+                if (tokenStatusEl.innerText.includes('thành công') || tokenStatusEl.innerText.includes('Success')) {
+                    tokenStatusEl.classList.remove('opacity-100');
+                    tokenStatusEl.classList.add('opacity-0');
+                }
+            }, 3000);
+        }
+
+        async function copyToken() {
+            try {
+                tokenValEl.select();
+                await navigator.clipboard.writeText(tokenValEl.value);
+                const btnCopy = document.getElementById('btn-copy-token');
+                const original = btnCopy.innerText;
+                btnCopy.innerText = currentLang === 'vi' ? 'Đã Copy!' : 'Copied!';
+                btnCopy.classList.add('bg-green-600', 'text-white');
+                btnCopy.classList.remove('text-gray-600', 'bg-gray-100');
+                setTimeout(() => { 
+                    btnCopy.innerText = original; 
+                    btnCopy.classList.remove('bg-green-600', 'text-white');
+                    btnCopy.classList.add('text-gray-600', 'bg-gray-100');
+                }, 2000);
+            } catch (err) {}
+        }
+
+        let currentTabId = 'tab-python';
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.code-tab').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            ['btn-python', 'btn-node', 'btn-curl'].forEach(btn => {
+                const el = document.getElementById(btn);
+                el.className = 'text-xs font-bold px-4 py-1.5 bg-transparent text-gray-600 hover:text-black rounded transition-all';
+            });
+            
+            const activeBtn = document.getElementById(tabId.replace('tab-', 'btn-'));
+            activeBtn.className = 'text-xs font-bold px-4 py-1.5 bg-black text-white rounded transition-all';
+            currentTabId = tabId;
+        }
+
+        async function copySnippet() {
+            const rawText = document.getElementById(currentTabId).innerText;
+            try {
+                await navigator.clipboard.writeText(rawText);
+                const btnCopy = document.getElementById('btn-copy-code');
+                const original = btnCopy.innerText;
+                btnCopy.innerText = currentLang === 'vi' ? 'Đã Copy!' : 'Copied!';
+                btnCopy.classList.add('bg-green-600', 'opacity-100');
+                setTimeout(() => { 
+                    btnCopy.innerText = original;
+                    btnCopy.classList.remove('bg-green-600', 'opacity-100');
+                }, 2000);
+            } catch(e) {}
+        }
+
+        // Khởi tạo ngôn ngữ ban đầu
+        updateLangUI();
+        loadTokenUI();
+    </script>
 </body>
 </html>

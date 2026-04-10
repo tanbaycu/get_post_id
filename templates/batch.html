@@ -3,295 +3,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- KHÓA MỤC TIÊU SEO XẾP HẠNG CAO TRÊN VERCEL DÀNH CHO: "lấy id post fb" & "tanbaycu" -->
     <title>Xử lý hàng loạt - Lấy ID Post FB siêu chuẩn</title>
-    <meta name="description" content="Công cụ xử lý danh sách hàng loạt giúp lấy id post fb tự động từ hàng ngàn link Facebook cùng lúc. Hiệu suất cao, chính xác 100% nhờ giải thuật của tanbaycu.">
-    <meta name="keywords" content="lấy id post fb hàng loạt, get fb id batch, tanbaycu, trích xuất id facebook số lượng lớn, tool fb lấy id">
+    <meta name="description" content="Công cụ xử lý danh sách hàng loạt giúp lấy id post fb tự động từ hàng ngàn link Facebook cùng lúc. Hiệu suất cao, chính xác 100%.">
+    <meta name="keywords" content="lấy id post fb hàng loạt, get fb id batch, trích xuất id facebook số lượng lớn">
     <meta name="author" content="tanbaycu">
     <meta name="robots" content="index, follow">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Lấy ID Post FB Hàng Loạt - Phát triển bởi tanbaycu">
-    <meta property="og:description" content="Kéo thả danh sách link và lấy ngàn ID bài viết Facebook chỉ trong vài giây.">
     <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', 'Roboto', sans-serif;
-            background-color: #ffffff;
-            color: #2c2c2c;
-            overflow-x: hidden;
+        body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; }
+        ::selection { background-color: #e2e8f0; }
+        .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; line-height: 1.4; }
+        .mono-text { font-family: monospace; }
+        .hover-underline { position: relative; display: inline-block; text-decoration: none; color: inherit; }
+        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .hover-underline:hover::after { transform: scaleX(1); }
+        /* Nút Upload theo style chữ gạch chân - đồng bộ phong cách với các trang */
+        .btn-upload {
+            display: inline-block; border: none; background: none; outline: none; cursor: pointer;
+            font-family: inherit; font-size: 1.15rem; font-weight: 700; color: #1a1a1a;
+            position: relative; padding: 0; text-decoration: none;
         }
-        
-        ::selection {
-            background-color: #e2e8f0;
+        .btn-upload::after {
+            content: ''; position: absolute; width: 100%; height: 2px;
+            bottom: -2px; left: 0; background-color: currentColor;
+            transform: scaleX(1); transform-origin: bottom left;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
-
-        .nav-text {
-            color: #888888;
-            font-size: 0.85rem;
-            letter-spacing: 0.03em;
-        }
-
-        .mono-text {
-            font-family: monospace;
-        }
-
-        .hover-underline {
-            position: relative;
-            display: inline-block;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-        }
-        
-        .hover-underline::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: currentColor;
-            transform: scaleX(0);
-            transform-origin: bottom left;
-            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        
-        .hover-underline:hover::after {
-            transform: scaleX(1);
-        }
-
+        .btn-upload:hover::after { transform: scaleX(0.6); }
+        .btn-upload:active { opacity: 0.6; }
         .status-container {
-            min-height: 4rem;
-            max-height: 40vh;
-            overflow-y: auto;
-            opacity: 1;
-            transition: opacity 0.3s ease;
-            margin-top: 2rem;
-            border-left: 2px solid #f0f0f0;
-            padding-left: 1rem;
+            min-height: 4rem; max-height: 50vh; overflow-y: auto; margin-top: 1.5rem;
+            border-left: 2px solid #f0f0f0; padding-left: 1.25rem;
         }
-
-        .status-container::-webkit-scrollbar {
-            width: 4px;
-        }
-        .status-container::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        .status-container::-webkit-scrollbar-thumb {
-            background: #d1d5db;
-        }
-        .status-container::-webkit-scrollbar-thumb:hover {
-            background: #9ca3af;
-        }
-        
-        .pulse-text {
-            animation: pulse-op 1.5s ease-in-out infinite;
-        }
-        
-        @keyframes pulse-op {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 639px) {
-            body { min-height: 100dvh; }
-        }
+        .status-container::-webkit-scrollbar { width: 4px; }
+        .status-container::-webkit-scrollbar-track { background: #f1f1f1; }
+        .status-container::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+        .pulse-text { animation: pulse-op 1.5s ease-in-out infinite; }
+        @keyframes pulse-op { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col sm:items-center sm:justify-center p-6 sm:p-12 relative w-full overflow-hidden">
-    
-    <!-- Header -->
-    <div class="w-full flex justify-between items-start nav-text sm:absolute sm:top-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mb-10 sm:mb-0 z-10 transition-all duration-300">
-        <div class="pointer-events-auto">
-            <p>trạng thái tải</p>
-            <p class="font-medium text-gray-500 app-status-text">chời upload file text.</p>
-        </div>
-        <div class="pointer-events-auto text-right">
-            <h1 class="mono-text font-bold text-gray-700 sm:mr-0 inline-block uppercase text-xs sm:text-[0.85rem] tracking-wider">lấy id post fb (hàng loạt)</h1><br>
-            <a href="/" class="hover-underline mt-2 inline-block text-gray-500 font-semibold">[ quay về trang chủ ]</a>
-        </div>
+<body class="min-h-screen flex flex-col items-center justify-center p-12 relative w-full overflow-hidden">
+
+    <!-- HEADER CORNERS - đồng bộ với index.html -->
+    <div class="absolute top-10 left-10 nav-text z-10">
+        <p class="lang-vi mb-1">trạng thái tải</p>
+        <p class="lang-en hidden mb-1">upload status</p>
+        <p class="app-status-text font-medium text-gray-500">
+            <span class="lang-vi">đang rảnh (bạn chọn file đi)</span>
+            <span class="lang-en hidden">idle (choose a file)</span>
+        </p>
     </div>
 
-    <!-- Main Content Area -->
-    <div class="max-w-3xl w-full flex flex-col flex-grow sm:flex-grow-0 sm:justify-center text-left space-y-6 fade-in pb-16 sm:pb-0">
-        <p class="leading-relaxed text-[15px] sm:text-base">
-            chào bạn, đây là chế độ xử lý tập tin (batch mode). công cụ sẽ bóc tách liên tục hàng loạt Post ID thay vì bạn phải thao tác copy/paste từng cái mỏi tay.
+    <div class="absolute top-10 right-10 nav-text flex flex-col items-end z-10">
+        <h1 class="mono-text font-bold text-gray-800 hover-underline text-lg lang-vi">lấy id hàng loạt</h1>
+        <h1 class="mono-text font-bold text-gray-800 hover-underline text-lg lang-en hidden">batch extractor</h1>
+        <a href="/" class="text-gray-400 hover:text-black font-semibold mt-2 text-xs uppercase tracking-widest bg-gray-50 px-2 py-1 rounded inline-block">
+            <span class="lang-vi">« trang chủ</span>
+            <span class="lang-en hidden">« home</span>
+        </a>
+    </div>
+
+    <div class="absolute bottom-10 left-10 nav-text z-10">
+        <p>- <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">issues</a></p>
+    </div>
+
+    <div class="absolute bottom-10 right-10 nav-text z-10">
+        <p class="app-bottom-text">
+            <span class="lang-vi">chưa có dữ liệu. [ chờ file ]</span>
+            <span class="lang-en hidden">no data. [ waiting for file ]</span>
         </p>
-        
-        <p class="leading-relaxed text-[15px] sm:text-base">
-            đầu tiên, hãy chuẩn bị một file <span class="font-mono text-sm bg-gray-100 px-1 rounded text-gray-700">.txt</span> chứa danh sách link facebook (mỗi link trên một dòng). sau đó <span class="font-bold hover-underline text-blue-600" onclick="document.getElementById('file-upload').click()">chọn file tại đây</span> để tải lên, hệ thống sẽ tự động quét tuần tự.
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-3xl w-full text-left space-y-8 fade-in">
+        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
+            <span class="lang-vi">đây là chế độ xử lý hàng loạt. thay vì dán từng link, bạn chuẩn bị một file <span class="mono-text text-black font-bold bg-gray-100 px-1.5 py-0.5">.txt</span> chứa danh sách link — mỗi link một dòng — rồi tải lên. hệ thống sẽ tự động bóc tách tuần tự.</span>
+            <span class="lang-en hidden">batch processing mode. prepare a <span class="mono-text text-black font-bold bg-gray-100 px-1.5 py-0.5">.txt</span> file with one link per line, upload it, and the engine will extract sequentially.</span>
         </p>
 
-        <p class="leading-relaxed text-[15px] sm:text-base text-gray-500">
-            hoặc <a href="/" class="hover-underline text-gray-800 font-semibold">quay về trang chủ</a> | <span class="line-through text-gray-300 cursor-not-allowed select-none" title="Đã khóa API để tránh abuse">API (Khóa)</span>
+        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
+            <span class="lang-vi">ngoài ra, bạn có thể <a href="/" class="hover-underline font-bold text-gray-900">lấy id bài viết đơn lẻ</a> hoặc <a href="/find-uid" class="hover-underline font-bold text-gray-900">tìm uid cá nhân/page</a>.</span>
+            <span class="lang-en hidden">alternatively, <a href="/" class="hover-underline font-bold text-gray-900">extract single post id</a> or <a href="/find-uid" class="hover-underline font-bold text-gray-900">find profile uid</a>.</span>
         </p>
 
-        <input type="file" id="file-upload" class="hidden" accept=".txt">
+        <!-- Upload trigger -->
+        <div class="mt-4">
+            <input type="file" id="file-upload" class="hidden" accept=".txt">
+            <button class="btn-upload" onclick="document.getElementById('file-upload').click()">
+                <span class="lang-vi">[ chọn file .txt để tải lên ]</span>
+                <span class="lang-en hidden">[ select .txt file to upload ]</span>
+            </button>
+            <span class="nav-text ml-6" id="filename-display"></span>
+        </div>
 
         <!-- Result area -->
-        <div class="status-container mono-text text-[13px] sm:text-sm tracking-tight w-full break-words" id="result-container">
-            <!-- Dynamic list -->
-        </div>
+        <div class="status-container mono-text text-[0.9rem] tracking-tight break-words" id="result-container"></div>
 
-        <div id="download-area" class="hidden mt-4 pt-4 border-t border-gray-100 pb-10 sm:pb-0">
-            <span class="font-bold text-green-600 hover-underline cursor-pointer inline-block" onclick="downloadResultFile()">liên kết tải kết quả (file .txt)</span>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="w-full flex justify-between items-end nav-text sm:absolute sm:bottom-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mt-auto pt-4 border-t border-gray-100 sm:border-transparent z-10">
-        <div class="pointer-events-auto max-w-[60%] sm:max-w-none text-xs sm:text-[0.85rem]">
-            <p>- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-700">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">issues</a></p>
-        </div>
-        <div class="pointer-events-auto text-right text-xs sm:text-[0.85rem]">
-            <p class="app-bottom-text">chưa có dữ liệu. [ chờ file ]</p>
+        <!-- Download link -->
+        <div id="download-area" class="hidden pt-4 border-t border-gray-100">
+            <span class="font-bold text-green-600 hover-underline cursor-pointer" onclick="downloadResultFile()">
+                <span class="lang-vi">[ tải kết quả về (post_ids.txt) ]</span>
+                <span class="lang-en hidden">[ download results (post_ids.txt) ]</span>
+            </span>
         </div>
     </div>
 
     <script>
+        const FRONTEND_TOKEN = 'fb_extractor_v1_tanbaycu_secret_key';
         const fileInput = document.getElementById('file-upload');
-        const statusTexts = document.querySelectorAll('.app-status-text');
-        const bottomStatusTexts = document.querySelectorAll('.app-bottom-text');
         const resultContainer = document.getElementById('result-container');
         const downloadArea = document.getElementById('download-area');
-        
         let extractedResults = [];
 
-        // Secret Token Author
-        const FRONTEND_TOKEN = 'fb_extractor_v1_tanbaycu_secret_key';
+        /* ── Đồng bộ ngôn ngữ từ localStorage ── */
+        function applyLang(lang) {
+            document.querySelectorAll('.lang-vi').forEach(el => lang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+            document.querySelectorAll('.lang-en').forEach(el => lang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+        }
+        const savedLang = localStorage.getItem('fb_tool_lang') || 'vi';
+        applyLang(savedLang);
 
-        function updateStatus(mainText, colorClass, bottomText) {
-            statusTexts.forEach(el => {
-                el.innerText = mainText;
-                el.className = `app-status-text font-medium ${colorClass}`;
-            });
-            bottomStatusTexts.forEach(el => {
-                el.innerText = bottomText;
-            });
+        function updateStatus(stateKey) {
+            const texts = {
+                idle:     { vi: 'đang rảnh (bạn chọn file đi)',   en: 'idle (choose a file)',     b_vi: 'chưa có dữ liệu. [ chờ file ]',    b_en: 'no data. [ waiting for file ]',   cls: 'text-gray-500' },
+                reading:  { vi: 'đang đọc file...',               en: 'reading file...',          b_vi: 'file đang được nạp. [ chờ ]',       b_en: 'file loaded. [ wait ]',            cls: 'text-blue-500' },
+                proc:     { vi: 'đang xử lý hàng loạt...',        en: 'processing batch...',      b_vi: '',                                  b_en: '',                                 cls: 'text-orange-500 pulse-text' },
+                done:     { vi: 'hoàn thành',                     en: 'done',                     b_vi: '',                                  b_en: '',                                 cls: 'text-green-600' },
+                empty:    { vi: 'file trống / lỗi',               en: 'file empty / error',       b_vi: 'file hỏng. [ lỗi ]',                b_en: 'file broken. [ error ]',           cls: 'text-red-500' },
+            };
+            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
+            const t = texts[stateKey];
+            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = t[`${lang}`] || t.vi; el.className = `app-status-text font-medium ${t.cls}`; });
+            if (t.b_vi) document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = t[`b_${lang}`] || t.b_vi; });
         }
 
         fileInput.addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
-
+            document.getElementById('filename-display').innerText = file.name;
             resetUI();
-            updateStatus('đang đọc dữ liệu...', 'text-blue-500', 'tệp đã được nạp. [ bắt đầu ]');
-            
+            updateStatus('reading');
             const text = await file.text();
             const urls = text.split('\n').map(l => l.trim()).filter(l => l.length > 5);
-            
-            if(urls.length === 0) {
-                updateStatus('file trống', 'text-red-500', 'tệp hỏng. [ lỗi ]');
-                resultContainer.innerHTML = '<span class="text-red-500">✘ không tìm thấy đoạn text nào giống link trong file</span>';
-                return;
-            }
-
-            resultContainer.innerHTML = `<div class="mb-4 text-gray-500">đã đọc thành công ${urls.length} link, bắt đầu xác thực & quét...</div>`;
-            extractedResults = []; 
+            if (urls.length === 0) { updateStatus('empty'); resultContainer.innerHTML = '<span class="text-red-500">✘ không tìm thấy link hợp lệ trong file</span>'; return; }
+            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
+            resultContainer.innerHTML = `<div class="mb-4 text-gray-500">${lang === 'vi' ? `đã đọc ${urls.length} link, bắt đầu xử lý...` : `read ${urls.length} links, starting...`}</div>`;
+            extractedResults = [];
             processBatch(urls);
         });
 
         async function processBatch(urls) {
-            statusTexts.forEach(el => {
-                el.innerText = 'đang xử lý hàng loạt...';
-                el.className = 'app-status-text font-medium text-orange-500 pulse-text';
-            });
-            
-            let successCount = 0;
-            let failCount = 0;
-
+            updateStatus('proc');
+            let successCount = 0, failCount = 0;
             for (let i = 0; i < urls.length; i++) {
                 const url = urls[i];
-                bottomStatusTexts.forEach(el => {
-                    el.innerText = `đang xử lý: ${i+1}/${urls.length}. [ chạy ngầm ]`;
-                });
-                
-                const lineId = "line-" + i;
+                const lang = localStorage.getItem('fb_tool_lang') || 'vi';
+                document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = `${lang === 'vi' ? 'xử lý' : 'processing'}: ${i+1}/${urls.length}`; });
                 const div = document.createElement('div');
-                div.id = lineId;
-                div.className = "mb-2 flex flex-col sm:flex-row sm:items-start border-b border-gray-50 pb-2";
-                
-                div.innerHTML = `<div class="w-full sm:w-1/3 truncate text-gray-400 pr-2 mb-1 sm:mb-0"><span class="pulse-text text-gray-400 mr-2">[${i+1}]</span>${url.substring(0,40)}...</div>
-                                 <div class="w-full sm:w-2/3 line-result"><span class="pulse-text text-gray-300 ml-6 sm:ml-0">đang cấp quyền & quét...</span></div>`;
+                div.className = 'mb-2 flex flex-col sm:flex-row sm:items-start border-b border-gray-50 pb-2';
+                div.innerHTML = `<div class="w-full sm:w-2/5 truncate text-gray-400 pr-2 mb-1 sm:mb-0 text-xs"><span class="text-gray-300 mr-1">[${i+1}]</span>${url.substring(0,45)}...</div>
+                                 <div class="w-full sm:w-3/5 line-result"><span class="pulse-text text-gray-300">scanning...</span></div>`;
                 resultContainer.appendChild(div);
                 resultContainer.scrollTop = resultContainer.scrollHeight;
-
                 try {
-                    const response = await fetch('/api/extract', {
-                        method: 'POST',
-                        headers: { 
-                            'Content-Type': 'application/json',
-                            'X-Origin-Token': FRONTEND_TOKEN
-                        },
-                        body: JSON.stringify({ url: url })
-                    });
-                    
+                    const response = await fetch('/api/extract', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Origin-Token': FRONTEND_TOKEN }, body: JSON.stringify({ url }) });
                     const data = await response.json();
-                    const resultSpan = div.querySelector('.line-result');
-
+                    const span = div.querySelector('.line-result');
                     if (response.ok && data.success) {
                         successCount++;
                         extractedResults.push(data.post_id);
-                        resultSpan.innerHTML = `
-                            <span class="text-green-500 font-bold mr-1">✔</span> 
-                            <span class="text-gray-300 mr-2">[${data.method}]</span>
-                            <span class="font-bold select-all text-black">${data.post_id}</span>
-                        `;
+                        span.innerHTML = `<span class="text-green-500 font-bold mr-1">✔</span><span class="text-gray-300 mr-2">[${data.method}]</span><span class="font-bold select-all text-black">${data.post_id}</span>`;
+                    } else if (response.status === 429) {
+                        failCount++;
+                        span.innerHTML = `<span class="text-orange-500 font-bold mr-1">⚠</span><span class="text-orange-400 text-xs">${data.error}</span>`;
                     } else {
                         failCount++;
-                        resultSpan.innerHTML = `
-                            <span class="text-red-500 font-bold mr-1">✘</span> 
-                            <span class="text-gray-400 text-xs">lỗi: ${data.error || 'ẩn'}</span>
-                        `;
+                        span.innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span><span class="text-gray-400 text-xs">${data.error || 'lỗi'}</span>`;
                     }
                 } catch(e) {
                     failCount++;
-                    div.querySelector('.line-result').innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span> <span class="text-gray-400 text-xs">lỗi kết nối xác thực</span>`;
+                    div.querySelector('.line-result').innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span><span class="text-gray-400 text-xs">lỗi kết nối</span>`;
                 }
             }
-
-            updateStatus('xử lý hoàn tất', 'text-green-600', `thành công: ${successCount} | lỗi: ${failCount}. [ xong ]`);
-
-            if(extractedResults.length > 0) {
-                downloadArea.classList.remove('hidden');
-            }
+            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
+            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = lang === 'vi' ? 'hoàn thành' : 'done'; el.className = 'app-status-text font-medium text-green-600'; });
+            document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = (lang === 'vi' ? `thành công: ${successCount}` : `success: ${successCount}`) + ` | ${lang === 'vi' ? 'lỗi' : 'error'}: ${failCount}`; });
+            if (extractedResults.length > 0) downloadArea.classList.remove('hidden');
         }
 
         function downloadResultFile() {
-            if(extractedResults.length === 0) return;
-            const content = extractedResults.join('\n');
-            const blob = new Blob([content], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'post_ids_extracted.txt';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            if (!extractedResults.length) return;
+            const blob = new Blob([extractedResults.join('\n')], { type: 'text/plain' });
+            const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'post_ids_extracted.txt' });
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
         }
 
         function resetUI() {
-            updateStatus('đang rảnh (bạn chọn file đi)', 'text-gray-500', 'chưa có dữ liệu. [ chờ file ]');
             resultContainer.innerHTML = '';
             downloadArea.classList.add('hidden');
             extractedResults = [];
-            fileInput.value = ''; 
+            fileInput.value = '';
         }
     </script>
 </body>

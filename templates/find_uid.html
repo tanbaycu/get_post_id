@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- KHÓA MỤC TIÊU SEO XẾP HẠNG CAO TRÊN VERCEL DÀNH CHO: "tìm uid facebook" & "tanbaycu" -->
+    <title>Tìm UID Facebook - Giải mã ID Cá nhân/Page (tanbaycu)</title>
+    <meta name="description" content="Công cụ Tìm UID Facebook nhanh chóng và dễ dàng. Lấy ID người dùng, ID Fanpage từ URL tùy chỉnh. Không cần đăng nhập, phát triển độc quyền bởi tanbaycu.">
+    <meta name="keywords" content="tìm uid facebook, lấy uid fb, check uid facebook, find uid fb, tanbaycu, giải mã uid fb, công cụ lấy id cá nhân facebook">
+    <meta name="author" content="tanbaycu">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; }
+        ::selection { background-color: #e2e8f0; }
+        .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; }
+        .mono-text { font-family: monospace; }
+        .hover-underline { position: relative; display: inline-block; text-decoration: none; color: inherit; }
+        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .hover-underline:hover::after { transform: scaleX(1); }
+        .input-minimal { border: none; outline: none; border-bottom: 2px solid #e0e0e0; width: 100%; padding: 12px 0; font-size: 1.15rem; background: transparent; transition: border-bottom-color 0.3s ease; color: #1a1a1a; border-radius: 0; }
+        .input-minimal:focus { border-bottom-color: #1a1a1a; }
+        .input-minimal::placeholder { color: #a0a0a0; font-weight: 400; font-size: 1.05rem; }
+        .btn-submit { display: inline-block; background: none; border: none; outline: none; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: 700; color: #1a1a1a; letter-spacing: 0.08em; padding: 0.3rem 0; position: relative; transition: opacity 0.2s; text-transform: uppercase; }
+        .btn-submit::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; background: #1a1a1a; transform: scaleX(1); transform-origin: left; transition: transform 0.3s; }
+        .btn-submit:hover::after { transform: scaleX(0.4); }
+        .btn-submit:active { opacity: 0.5; }
+        .pulse-text { animation: pulse-op 1.5s ease-in-out infinite; }
+        @keyframes pulse-op { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col sm:items-center sm:justify-center p-6 sm:p-12 relative w-full overflow-hidden">
+    
+    <!-- HEADER -->
+    <div class="w-full flex justify-between items-start nav-text sm:absolute sm:top-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mb-10 sm:mb-0 z-10 transition-all duration-300">
+        <div class="pointer-events-auto">
+            <p class="lang-vi">trạng thái truy vấn</p>
+            <p class="lang-en hidden">query status</p>
+            <p class="app-status-text font-medium text-gray-500">
+                <span class="lang-vi">đang rảnh (dán link rồi nhấn gửi)</span>
+                <span class="lang-en hidden">idle (paste link then hit submit)</span>
+            </p>
+        </div>
+        <div class="pointer-events-auto flex flex-col items-end">
+            <h1 class="mono-text font-bold text-gray-800 hover-underline uppercase text-xs sm:text-[0.85rem] tracking-wider lang-vi">tìm uid facebook</h1>
+            <h1 class="mono-text font-bold text-gray-800 hover-underline uppercase text-xs sm:text-[0.85rem] tracking-wider lang-en hidden">find facebook uid</h1>
+            <a href="/" class="text-gray-400 hover:text-black font-semibold mt-2 text-xs uppercase tracking-widest bg-gray-50 px-2 py-1 rounded inline-block">
+                <span class="lang-vi">« trang chủ</span>
+                <span class="lang-en hidden">« home</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-3xl w-full text-left space-y-8 fade-in">
+        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
+            <span class="lang-vi">đây là công cụ giúp bạn <strong>tìm uid facebook</strong> (cá nhân, fanpage, group) từ url dạng chữ tùy chỉnh. hệ thống tự động giải mã, không cần thao tác thủ công.</span>
+            <span class="lang-en hidden">this tool helps you <strong>find facebook uid</strong> (user, page, or group) from any vanity URL. the engine resolves it automatically.</span>
+        </p>
+        
+        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
+            <span class="lang-vi">khác với trích xuất <a href="/" class="hover-underline font-bold text-blue-600">ID Bài Viết (TẠI ĐÂY)</a>, tính năng này phân tích sâu vào máy chủ để dịch URL như <i>facebook.com/tanbaycu.kaiser/</i> thành dãy ID gốc thuần số học.</span>
+            <span class="lang-en hidden">unlike extracting <a href="/" class="hover-underline font-bold text-blue-600">Post IDs (HERE)</a>, this engine queries servers to resolve vanity texts like <i>facebook.com/username/</i> into its pure numeric origin ID.</span>
+        </p>
+
+        <!-- Input Area + Submit Button -->
+        <div class="mt-12 mb-2">
+            <input type="text" id="fb-url" class="input-minimal" placeholder="https://www.facebook.com/tanbaycu.kaiser/" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <div class="mt-5">
+                <button class="btn-submit lang-vi" onclick="submitQuery()">[ tìm uid ]</button>
+                <button class="btn-submit lang-en hidden" onclick="submitQuery()">[ find uid ]</button>
+            </div>
+        </div>
+
+        <!-- Result Area -->
+        <div class="min-h-[5rem] mono-text text-[1rem] mt-6 tracking-tight w-full break-words transition-opacity duration-300 relative" id="result-container"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="w-full flex justify-between items-end nav-text sm:absolute sm:bottom-8 sm:w-auto sm:left-8 sm:right-8 sm:pointer-events-none mt-auto pt-4 md:pt-0 z-10 transition-all duration-300">
+        <div class="pointer-events-auto max-w-[60%] sm:max-w-none">
+            <p>
+                <span class="lang-vi">- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a> | <a href="/" class="hover-underline text-blue-500 font-bold">Lấy ID Bài Viết</a></span>
+                <span class="lang-en hidden">- crafted by <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a> | <a href="/" class="hover-underline text-blue-500 font-bold">Post ID Extractor</a></span>
+            </p>
+        </div>
+        <div class="pointer-events-auto text-right">
+            <p class="app-bottom-text">chưa có dữ liệu. [ chờ url ]</p>
+        </div>
+    </div>
+
+    <script>
+        const FRONTEND_TOKEN = 'fb_extractor_v1_tanbaycu_secret_key';
+        // Đọc ngôn ngữ từ localStorage — đồng bộ với trang chủ (không toggle riêng)
+        let currentLang = localStorage.getItem('fb_tool_lang') || 'vi';
+        let currentState = 'idle';
+        let lastData = null;
+
+        const i18n = {
+            vi: {
+                ph: "https://www.facebook.com/tanbaycu.kaiser/",
+                states: {
+                    idle: { s: "đang rảnh (dán link rồi nhấn gửi)", b: "chưa có dữ liệu. [ chờ url ]" },
+                    parse: { s: "đang xác nhận đầu vào...", b: "đang phân rã dữ liệu. [ chờ chút ]" },
+                    ext: { s: "truy vấn cloud network...", b: "kết nối resolver. [ đang xử lý ]" },
+                    succ: { s: "đã giải mã UID gốc", b: "đã hoàn tất. [ xong ]" },
+                    fail: { s: "không có UID trùng khớp", b: "vô nghiệm. [ thất bại ]" },
+                    err: { s: "đường truyền gián đoạn", b: "máy chủ từ chối kết nối. [ lỗi ]" }
+                },
+                dyn: {
+                    signal: "đang nạp trình giải mã...",
+                    scan: "đang tra cứu trên máy chủ...",
+                    succOk: "✔ giải mã UID thành công",
+                    method: "phương thức:",
+                    nameLabel: "tên hiển thị:",
+                    uidLabel: "UID hệ thống:",
+                    noName: "(không rõ)",
+                    copyBtn: "(copy lẹ)",
+                    failOk: "✘ không thể tìm thấy kết quả",
+                    failDes: "trang cá nhân/fanpage không tồn tại hoặc lỗi mạng",
+                    errSrv: "✘ lỗi kết nối với máy chủ API",
+                    errRateLimit: "quá nhiều yêu cầu API. vui lòng thử lại sau 1 phút."
+                }
+            },
+            en: {
+                ph: "https://www.facebook.com/zuck",
+                states: {
+                    idle: { s: "idle (paste link then hit submit)", b: "no data. [ waiting for link ]" },
+                    parse: { s: "validating input...", b: "reading stream. [ please wait ]" },
+                    ext: { s: "querying cloud network...", b: "connecting resolver. [ processing ]" },
+                    succ: { s: "UID decoded", b: "process complete. [ done ]" },
+                    fail: { s: "no matching UID", b: "unresolved. [ failed ]" },
+                    err: { s: "network interrupted", b: "server unresponsive. [ error ]" }
+                },
+                dyn: {
+                    signal: "loading resolver engine...",
+                    scan: "querying upstream server...",
+                    succOk: "✔ UID decoded successfully",
+                    method: "engine logic:",
+                    nameLabel: "display name:",
+                    uidLabel: "system UID  :",
+                    noName: "(unknown)",
+                    copyBtn: "(copy)",
+                    failOk: "✘ extraction failed",
+                    failDes: "page does not exist or network restricted",
+                    errSrv: "✘ backend API unreachable",
+                    errRateLimit: "too many API requests. please try again in 1 minute."
+                }
+            }
+        };
+
+        // Áp dụng ngôn ngữ ngay khi tải trang (tránh flash)
+        document.querySelectorAll('.lang-vi').forEach(el => currentLang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+        document.querySelectorAll('.lang-en').forEach(el => currentLang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+        document.getElementById('fb-url').placeholder = i18n[currentLang].ph;
+
+        function updateStatusGlobal(stateKey, colorClass) {
+            currentState = stateKey;
+            const loc = i18n[currentLang].states[stateKey];
+            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = loc.s; el.className = `app-status-text font-medium ${colorClass}`; });
+            document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = loc.b; });
+        }
+
+        function renderDynamicState() {
+            const loc = i18n[currentLang].dyn;
+            const resCont = document.getElementById('result-container');
+            resCont.style.opacity = '1';
+
+            if (currentState === 'idle') {
+                resCont.innerHTML = '';
+            } else if (currentState === 'parse') {
+                resCont.innerHTML = `<span class="pulse-text text-gray-500">${loc.signal}</span>`;
+            } else if (currentState === 'ext') {
+                resCont.innerHTML = `<span class="pulse-text text-orange-500">${loc.scan}</span>`;
+            } else if (currentState === 'succ') {
+                /* Render tên (nếu có) rồi mới tới UID - đảm bảo user xác nhận đúng profile */
+                const nameRow = lastData.name
+                    ? `<div class="flex items-center">
+                            <span class="text-gray-400 min-w-[130px]">${loc.nameLabel}</span>
+                            <span class="font-semibold text-gray-900 text-xl ml-1">${lastData.name}</span>
+                        </div>`
+                    : `<div class="flex items-center">
+                            <span class="text-gray-400 min-w-[130px]">${loc.nameLabel}</span>
+                            <span class="text-gray-400 italic">${loc.noName}</span>
+                        </div>`;
+
+                resCont.innerHTML = `
+                    <div class="text-green-600 font-bold mb-4 text-xl">${loc.succOk}</div>
+                    <div class="space-y-4 relative">
+                        <div class="flex items-center"><span class="text-gray-400 min-w-[130px]">${loc.method}</span> <span class="text-gray-600 font-semibold bg-gray-50 px-2 py-0.5 rounded border border-gray-100">[${lastData.method}]</span></div>
+                        ${nameRow}
+                        <div class="flex items-center">
+                            <span class="text-gray-900 font-bold min-w-[130px]">${loc.uidLabel}</span>
+                            <span class="font-bold text-black border-b-2 border-green-500 pb-0.5 text-2xl select-all cursor-text tracking-wider ml-1">${lastData.uid}</span>
+                            <span class="text-gray-400 text-sm ml-4 cursor-pointer hover:text-black font-semibold border border-transparent hover:border-gray-200 px-2 py-1 rounded transition-all select-none" id="copy-btn" onclick="copyToClipboard('${lastData.uid}')">${loc.copyBtn}</span>
+                        </div>
+                    </div>`;
+            } else if (currentState === 'fail') {
+                const failMsg = (lastData && lastData.error && lastData.error.includes("Quá nhiều")) ? loc.errRateLimit : loc.failDes;
+                resCont.innerHTML = `<div class="text-red-500 font-bold mb-2 text-xl">${loc.failOk}</div><div class="text-gray-600 text-[1.05rem] border-l-2 border-red-500 pl-4">${failMsg}</div>`;
+            } else if (currentState === 'err') {
+                resCont.innerHTML = `<span class="text-red-500 font-medium text-xl">${loc.errSrv}</span>`;
+            }
+        }
+
+        const inputEl = document.getElementById('fb-url');
+
+        // Chỉ update trạng thái khi typing — KHÔNG auto-submit để tránh spam
+        inputEl.addEventListener('input', function(e) {
+            const url = e.target.value.trim();
+            if (url === '') {
+                updateStatusGlobal('idle', 'text-gray-500');
+                renderDynamicState();
+            } else {
+                updateStatusGlobal('parse', 'text-blue-500');
+                renderDynamicState();
+            }
+        });
+
+        // Enter cũng trigger submit
+        inputEl.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') submitQuery();
+        });
+
+        function submitQuery() {
+            const url = inputEl.value.trim();
+            if (!url) return;
+            processQuery(url);
+        }
+
+        async function processQuery(url) {
+            updateStatusGlobal('ext', 'text-orange-500 pulse-text');
+            renderDynamicState();
+            try {
+                const response = await fetch('/api/find_uid', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Origin-Token': FRONTEND_TOKEN },
+                    body: JSON.stringify({ url })
+                });
+                const data = await response.json();
+                lastData = data;
+                if (response.ok && data.success) updateStatusGlobal('succ', 'text-green-600');
+                else updateStatusGlobal('fail', 'text-red-500');
+                renderDynamicState();
+            } catch (error) {
+                updateStatusGlobal('err', 'text-red-500');
+                renderDynamicState();
+            }
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                const copyBtn = document.getElementById('copy-btn');
+                if (copyBtn) {
+                    const original = copyBtn.innerText;
+                    copyBtn.innerText = currentLang === 'vi' ? '(đã lưu vào khay!)' : '(copied!)';
+                    copyBtn.className = 'text-green-600 text-sm ml-4 font-bold select-none transition-all';
+                    setTimeout(() => { copyBtn.innerText = original; copyBtn.className = 'text-gray-400 text-sm ml-4 cursor-pointer copy-btn hover:text-black font-semibold border border-transparent hover:border-gray-200 px-2 py-1 rounded transition-all select-none'; }, 2500);
+                }
+            } catch (err) {}
+        }
+        updateStatusGlobal('idle', 'text-gray-500');
+    </script>
+</body>
+</html>

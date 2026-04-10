@@ -224,6 +224,34 @@ def get_post_id(url: str, cookie: str = None) -> tuple[str | None, str]:
     # Tầng 2 — HTTP resolve
     return resolve_via_http(url, cookie)
 
+def get_facebook_uid(url: str) -> tuple[str | None, str | None, str]:
+    """
+    Trích xuất UID và Tên hiển thị của cá nhân/Fanpage từ Profile URL.
+    Ưu tiên parse tĩnh trước, fallback API công cộng.
+    Trả về (uid, name, method_used).
+    """
+    # 1. Regex cho numeric ID trong URL (profile.php hoặc numeric path)
+    m = re.search(r'profile\.php\?id=(\d+)', url)
+    if m:
+        return m.group(1), None, 'static_url'
+
+    m2 = re.search(r'facebook\.com/(\d{10,})', url)
+    if m2:
+        return m2.group(1), None, 'static_url'
+
+    # 2. Dịch vụ ngoài (Fallback Vanity URLs) — trả về id + name
+    try:
+        resp = requests.post('https://id.traodoisub.com/api.php', data={'link': url}, timeout=10)
+        data = resp.json()
+        uid = str(data.get('id', '')) or None
+        name = data.get('name') or None
+        if uid:
+            return uid, name, 'api_resolver'
+    except Exception:
+        pass
+
+    return None, None, 'failed'
+
 
 # ══════════════════════════════════════════════════════════════
 # UI — In kết quả
