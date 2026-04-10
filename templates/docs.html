@@ -3,7 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Tài liệu API Hệ thống - tanbaycu</title>
+    
+    <!-- KHÓA MỤC TIÊU SEO XẾP HẠNG CAO TRÊN VERCEL -->
+    <title>Hệ Thống API Phân Dịch Post & UID Facebook - tanbaycu</title>
+    <meta name="description" content="Tài liệu Open API hỗ trợ lấy ID Facebook gốc tự động chuẩn xác nhất do tanbaycu độc quyền tối ưu và phát triển.">
+    <meta name="keywords" content="api lấy id post fb, tanbaycu, api lấy id fb, trích xuất facebook id, api get post id fb, open api facebook uid">
+    <meta name="author" content="tanbaycu">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+    
+    <!-- Schema.org đánh dấu cho tổ chức thông tin trên Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Lấy ID Post FB API Docs",
+      "url": "https://get-post-id.vercel.app/api-docs",
+      "author": {
+        "@type": "Person",
+        "name": "tanbaycu",
+        "url": "https://github.com/tanbaycu"
+      },
+      "description": "Tài liệu Open API để phân rã và trích xuất UID/Post ID Facebook.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All"
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -235,6 +261,11 @@ curl -X POST http://localhost:3000/api/extract \
                 <!-- Copy button overlay -->
                 <button onclick="copySnippet()" id="btn-copy-code" class="absolute top-3 right-3 bg-gray-700 hover:bg-gray-600 text-white text-xs font-bold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-all">Copy Code</button>
             </div>
+            
+            <p class="text-[0.9rem] text-gray-500 mt-3 text-right">
+                <span class="lang-vi">◆ Mẹo: Thử sao chép mã nguồn Python và thực thi ngay tại <a href="https://minhtan.is-a.dev/" target="_blank" class="text-black font-bold hover:underline">Trình Biên Dịch Đám Mây</a>.</span>
+                <span class="lang-en hidden">◆ Tip: Copy the Python Code and execute it directly on <a href="https://minhtan.is-a.dev/" target="_blank" class="text-black font-bold hover:underline">Cloud Compiler</a>.</span>
+            </p>
         </div>
 
         <!-- Related Project -->
