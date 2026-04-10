@@ -213,7 +213,7 @@
 <pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
 <span class="text-pink-400">import</span> requests
 
-url = <span class="text-green-400">"http://localhost:3000/api/extract"</span>
+url = <span class="text-green-400">"https://get-post-id.vercel.app/api/extract"</span>
 headers = {
     <span class="text-green-400">"X-API-Token"</span>: <span class="text-green-400">"tbc_pub_your_token_here"</span>,
     <span class="text-green-400">"Content-Type"</span>: <span class="text-green-400">"application/json"</span>
@@ -232,7 +232,7 @@ response = requests.post(url, json=data, headers=headers)
 <pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
 <span class="text-pink-400">const</span> fetch = require(<span class="text-green-400">'node-fetch'</span>);
 
-<span class="text-pink-400">const</span> targetUrl = <span class="text-green-400">'http://localhost:3000/api/extract'</span>;
+<span class="text-pink-400">const</span> targetUrl = <span class="text-green-400">'https://get-post-id.vercel.app/api/extract'</span>;
 <span class="text-pink-400">const</span> payload = { url: <span class="text-green-400">'https://www.facebook.com/share/p/...'</span> };
 
 fetch(targetUrl, {
@@ -251,7 +251,7 @@ fetch(targetUrl, {
                 <!-- cURL Tab -->
                 <div id="tab-curl" class="code-tab p-5 hidden">
 <pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
-curl -X POST http://localhost:3000/api/extract \
+curl -X POST https://get-post-id.vercel.app/api/extract \
   -H <span class="text-green-400">"Content-Type: application/json"</span> \
   -H <span class="text-green-400">"X-API-Token: tbc_pub_your_token_here"</span> \
   -d <span class="text-green-400">'{"url": "https://www.facebook.com/share/p/..."}'</span>
