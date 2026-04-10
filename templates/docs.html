@@ -212,6 +212,7 @@
                 <div id="tab-python" class="code-tab p-5 block">
 <pre class="text-[0.85rem] font-mono text-gray-300 overflow-x-auto whitespace-pre">
 <span class="text-pink-400">import</span> requests
+<span class="text-pink-400">import</span> json
 
 url = <span class="text-green-400">"https://get-post-id.vercel.app/api/extract"</span>
 headers = {
@@ -223,7 +224,7 @@ data = {
 }
 
 response = requests.post(url, json=data, headers=headers)
-<span class="text-blue-400">print</span>(response.json())
+<span class="text-blue-400">print</span>(json.dumps(response.json(), indent=4))
 </pre>
                 </div>
 
@@ -244,7 +245,7 @@ fetch(targetUrl, {
     body: JSON.stringify(payload)
 })
 .then(res => res.json())
-.then(data => console.log(data));
+.then(data => console.log(JSON.stringify(data, <span class="text-pink-400">null</span>, 2)));
 </pre>
                 </div>
                 
