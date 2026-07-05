@@ -10,77 +10,201 @@
     <meta name="author" content="tanbaycu">
     <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-        ::selection { background-color: #e2e8f0; }
-        .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; line-height: 1.4; }
-        .mono-text { font-family: monospace; }
+        :root {
+            --ease-out-custom: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        body { 
+            font-family: 'Geist', -apple-system, sans-serif; 
+            background-color: #F7F6F3; 
+            color: #2F3437; 
+            overflow-x: hidden; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::selection { background-color: #FBF3DB; color: #956400; }
+        .nav-text { color: #787774; font-size: 0.8rem; letter-spacing: 0.05em; font-family: 'Geist Mono', monospace; }
+        .mono-text { font-family: 'Geist Mono', monospace; }
+        
         .hover-underline { position: relative; display: inline-block; text-decoration: none; color: inherit; }
-        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 1px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.3s var(--ease-out-custom); }
         .hover-underline:hover::after { transform: scaleX(1); }
-        .input-minimal { border: none; outline: none; border-bottom: 2px solid #e0e0e0; width: 100%; padding: 12px 0; font-size: 1.15rem; background: transparent; transition: border-bottom-color 0.3s ease; color: #1a1a1a; border-radius: 0; }
-        .input-minimal:focus { border-bottom-color: #1a1a1a; }
-        .input-minimal::placeholder { color: #a0a0a0; font-weight: 400; font-size: 1.05rem; }
-        .pulse-text { animation: pulse-op 1.5s ease-in-out infinite; }
-        @keyframes pulse-op { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Floating Glass Header cho Mobile */
+        .floating-header {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 1.5rem);
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 12px; /* Bo cong viền góc mềm mại */
+            padding: 10px 16px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.02);
+            z-index: 50;
+            transition: all 0.3s var(--ease-out-custom);
+        }
+        
+        /* Underline Input Bar di động */
+        .underline-input-bar {
+            border-bottom: 1.5px solid #EAEAEA;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 0;
+            transition: all 0.3s var(--ease-out-custom);
+            width: 100%;
+        }
+        .underline-input-bar:focus-within {
+            border-bottom-color: #111111;
+        }
+        
+        /* 16px font size để tránh trình duyệt iOS tự động zoom vào khi focus */
+        .input-box {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 10px 0;
+            font-size: 1rem;
+            color: #2F3437;
+            font-weight: 400;
+        }
+        .input-box:focus {
+            ring: 0;
+            outline: none;
+        }
+        
+        /* Nút bấm Mobile phẳng tinh xảo bo cong */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #111111;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.75rem;
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border-radius: 8px; 
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s var(--ease-out-custom);
+        }
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+        
+        .fade-in { animation: fadeIn 0.6s var(--ease-out-custom) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        
+        /* Rung lắc lỗi */
+        .shake {
+            animation: shakeAnim 0.4s var(--ease-out-custom);
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-4px); }
+            40%, 80% { transform: translateX(4px); }
+        }
+        
+        /* Stagger render */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.35s var(--ease-out-custom);
+        }
+        .stagger-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SVG Logo vẽ nét chuyển động khi tải trang */
+        @keyframes drawStroke {
+            from { stroke-dashoffset: 120; opacity: 0; }
+            to { stroke-dashoffset: 0; opacity: 1; }
+        }
+        .logo-animate rect, .logo-animate path {
+            stroke-dasharray: 120;
+            stroke-dashoffset: 120;
+            animation: drawStroke 1.5s var(--ease-out-custom) forwards;
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col p-6 sm:p-8 relative w-full overflow-x-hidden">
+<body class="min-h-screen flex flex-col justify-between p-6 pt-24 sm:pt-28 relative w-full overflow-x-hidden select-none">
     
-    <!-- MOBILE HEADER -->
-    <div class="flex flex-col gap-6 mb-8 mt-2 nav-text border-b border-gray-100 pb-6">
-        
-        <div class="flex flex-col items-end w-full">
-            <h1 class="mono-text font-bold text-gray-800 hover-underline uppercase tracking-wider text-[15px]">
-                <span class="lang-vi">tìm uid facebook</span>
-                <span class="lang-en hidden">find facebook uid</span>
-            </h1>
-        </div>
+    <!-- Top Progress Bar Loader -->
+    <div class="fixed top-0 left-0 w-0 h-[2px] bg-[#111111] z-50 transition-all duration-300 ease-out" id="page-loader"></div>
 
-        <div class="flex flex-col">
-            <p class="mb-1">
-                <span class="lang-vi">trạng thái truy vấn</span>
-                <span class="lang-en hidden">query status</span>
-            </p>
-            <p class="app-status-text font-medium text-gray-500 text-sm">đang rảnh (bạn dán profile link vào đi)</p>
+    <!-- MOBILE FLOATING GLASS HEADER: Logo bên trái, quay về trang chủ bên phải, không hiển thị trạng thái máy chủ -->
+    <div class="floating-header flex items-center justify-between nav-text">
+        <!-- Logo SVG bên trái -->
+        <div class="flex items-center gap-1.5">
+            <svg class="logo-animate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="6" stroke="#111111" stroke-width="2"/>
+                <path d="M18 10h-2c-1.1 0-2 .9-2 2v10M11 14h6" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 21h-3v-3" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 22l6-6" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="font-bold text-[#111111] text-[11px] uppercase tracking-wider font-mono">fb://id</span>
         </div>
         
+        <!-- Quay về trang chủ bên phải -->
+        <div>
+            <a href="/" class="text-[9px] text-[#787774] hover:text-[#111111] font-bold tracking-widest bg-white/50 px-2 py-1 rounded-md border border-[#EAEAEA] transition-all active:scale-95 whitespace-nowrap">
+                <span class="lang-vi">« TRANG CHỦ</span>
+                <span class="lang-en hidden">« HOME</span>
+            </a>
+        </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <div class="flex-1 w-full text-left space-y-6 fade-in">
-        <p class="leading-loose text-[1rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">chào bạn, đây là công cụ đa năng giúp bạn <strong>tìm uid facebook</strong> từ bất cứ url cá nhân, fanpage hay group tùy chỉnh nào. 100% tự động do <strong>tanbaycu</strong> thiết kế.</span>
-            <span class="lang-en hidden">hello, this multifaceted tool helps you <strong>find facebook uid</strong> from custom user, page, or group URLs. optimized by <strong>tanbaycu</strong>.</span>
-        </p>
-        
-        <p class="leading-loose text-[1rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">chúng tôi sẽ ánh xạ tên người dùng tĩnh như <i>facebook.com/tanbaycu.kaiser/</i> về dãy ID gốc thuần số nguyên thủy. để <a href="/" class="hover-underline font-bold text-gray-900 border-b border-black">lấy ID BÀI VIẾT, click vào đây</a>.</span>
-            <span class="lang-en hidden">we natively resolve vanity usernames like <i>facebook.com/kaiser/</i> into their raw numerical internal ID. for <a href="/" class="hover-underline font-bold border-b border-black">POST IDs, click here</a>.</span>
-        </p>
-
-        <!-- Input area -->
-        <div class="mt-8 mb-4 relative">
-            <input type="text" id="fb-url" class="input-minimal uppercase" placeholder="FB.COM/USERNAME..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="text-transform: none;">
-            <div id="loading-indicator" class="hidden absolute top-1/2 right-0 -translate-y-1/2">
-                <span class="pulse-text text-orange-400 font-bold text-sm">_scan</span>
+    <div class="flex-1 w-full text-left space-y-8 fade-in z-10 relative pt-8 pb-12">
+        <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 bg-[#EDF3EC] text-[#346538] border border-[#rgba(0,0,0,0.03)] px-2.5 py-0.5 rounded-lg text-[10px] font-mono">
+                <span>protocol: uid_resolver_minimal_mob</span>
             </div>
+            <h1 class="text-4xl font-bold tracking-tight text-[#111111] leading-[1.05]" style="font-family: 'Instrument Serif', serif; font-style: italic; letter-spacing: -0.02em;">
+                <span class="lang-vi">tìm mã uid.</span>
+                <span class="lang-en hidden">resolve uid.</span>
+            </h1>
         </div>
 
-        <!-- Result area -->
-        <div class="min-h-[5rem] mono-text text-[0.95rem] mt-6 tracking-tight w-full break-words transition-opacity duration-300" id="result-container"></div>
+        <p class="leading-relaxed text-[#787774] text-xs">
+            <span class="lang-vi">Hệ thống phân dịch tự động giúp truy vấn chính xác mã số định danh UID của các tài khoản cá nhân hoặc Fanpage từ liên kết tùy chỉnh (Vanity URL). Công cụ được tối ưu hóa tối đa về hiệu suất và tính gọn nhẹ bởi <strong>tanbaycu</strong>. Để lấy ID bài viết, vui lòng <a href="/" class="hover-underline font-bold text-[#111111] border-b border-[#111111]">bấm vào đây</a>.</span>
+            <span class="lang-en hidden">A lightweight helper utility to map custom username profiles and Fanpages into system-level UIDs. No authentication required, completely safe and powered by <strong>tanbaycu</strong>. To extract post IDs instead, please <a href="/" class="hover-underline font-bold text-[#111111] border-b border-[#111111]">click here</a>.</span>
+        </p>
+
+        <!-- Input Box Area -->
+        <div class="space-y-6" id="input-area-wrapper">
+            <div class="space-y-4 w-full">
+                <!-- Underline Input Bar -->
+                <div class="underline-input-bar" id="input-wrapper">
+                    <input type="text" id="fb-url" class="input-box" placeholder="facebook.com/username..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="text-transform: none;">
+                </div>
+                <!-- Nút chạy -->
+                <div class="flex justify-end">
+                    <button class="btn-action shadow-none" id="btn-submit" onclick="submitQuery()">
+                        <span class="lang-vi">[ RESOLVE UID ]</span>
+                        <span class="lang-en hidden">[ RESOLVE UID ]</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Result Area (Chữ thuần túy) -->
+            <div class="mt-4 h-0 overflow-hidden opacity-0 scale-[0.97] translate-y-1 transition-all duration-300 var(--ease-out-custom)" id="result-container"></div>
+        </div>
     </div>
 
-    <!-- MOBILE FOOTER -->
-    <div class="mt-8 pt-8 pb-4 nav-text flex flex-col items-center gap-4 border-t border-gray-100 text-center w-full">
-         <p>
-            <span class="lang-vi">- phát triển bởi <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a></span>
-            <span class="lang-en hidden">- developed by <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a></span>
-         </p>
-         <p class="app-bottom-text text-gray-400">chưa có dữ liệu. [ chờ url ]</p>
+    <!-- PEAK ARTISTIC MINIMALIST FOOTER FOR MOBILE -->
+    <div class="mt-8 pt-6 pb-4 nav-text flex justify-center text-[10px] font-mono tracking-widest text-[#A2A19E] w-full z-10 select-none">
+        <a href="https://github.com/tanbaycu" target="_blank" class="hover:text-[#111111] transition-colors duration-200">tanbaycu.2026</a>
     </div>
 
     <script>
@@ -91,166 +215,279 @@
 
         const i18n = {
             vi: {
-                ph: "FB.COM/USERNAME...",
+                ph: "facebook.com/username...",
                 states: {
-                    idle: { s: "đang rảnh (báo link profile ngay)", b: "chưa có dữ liệu. [ chờ url ]" },
-                    parse: { s: "đang nạp đầu vào...", b: "đang phân rã dữ liệu. [ chờ chút ]" },
-                    ext: { s: "truy vấn cloud network...", b: "kết nối resolver. [ đang xử lý ]" },
-                    succ: { s: "giải mã thành công", b: "đã hoàn tất. [ xong ]" },
-                    fail: { s: "vô nghiệm", b: "không có thông số. [ thất bại ]" },
-                    err: { s: "gián đoạn mạng server", b: "kết nối đứt. [ lỗi ]" }
+                    idle: { s: "rảnh", b: "SYS: ACTIVE", color: "bg-[#346538]" },
+                    parse: { s: "đang nạp", b: "SYS: PARSING", color: "bg-[#1F6C9F] animate-pulse" },
+                    ext: { s: "đang xử lý", b: "SYS: RESOLVING", color: "bg-[#956400] animate-pulse" },
+                    succ: { s: "xong", b: "SYS: COMPLETED", color: "bg-[#346538]" },
+                    fail: { s: "lỗi", b: "SYS: PAYLOAD_ERR", color: "bg-[#9F2F2D]" },
+                    err: { s: "lỗi mạng", b: "SYS: TIMEOUT", color: "bg-[#9F2F2D]" }
                 },
                 dyn: {
-                    signal: "đang nạp trình giải mã...",
-                    scan: "đang tra cứu trên máy chủ...",
-                    succOk: "✔ lấy UID gốc thành công",
-                    method: "kiến trúc :",
-                    nameLabel: "tên hiển thị:",
-                    uidLabel: "UID hệ thống:",
-                    noName: "(không rõ)",
-                    copyBtn: "(copy)",
-                    failOk: "✘ không trích xuất được",
-                    failDes: "kiểm tra lại URL hoặc phân đoạn mạng",
-                    errSrv: "✘ lỗi kết nối với máy chủ API",
-                    errRateLimit: "quá nhiều yêu cầu API. vui lòng thử lại sau 1 phút."
+                    signal: "Đang phân tích định dạng liên kết...",
+                    scan: "Đang truy vấn Cloud Resolver...",
+                    succOk: "Đã dịch UID / Logic: ",
+                    method: "Kiến trúc",
+                    nameLabel: "Tên hiển thị: ",
+                    uidLabel: "BẤM VÀO SỐ ĐỂ SAO CHÉP KẾT QUẢ",
+                    copyFeedback: "Đã copy ✓",
+                    clickToCopy: "Mã UID cá nhân đã sẵn sàng.",
+                    noName: "(Không rõ danh tính)",
+                    failOk: "Không thể định danh liên kết",
+                    failDes: "Vui lòng xem lại liên kết. Profile/Trang có thể không tồn tại hoặc bị chặn quyền truy cập.",
+                    errSrv: "Lỗi kết nối API máy chủ",
+                    errRateLimit: "Yêu cầu quá nhanh. Vui lòng thử lại sau 1 phút.",
+                    run: "[ RESOLVE UID ]",
+                    running: "[ RESOLVING... ]"
                 }
             },
             en: {
-                ph: "FB.COM/USERNAME...",
+                ph: "facebook.com/username...",
                 states: {
-                    idle: { s: "idle (paste profile link)", b: "no data. [ waiting for link ]" },
-                    parse: { s: "parsing link...", b: "reading stream. [ please wait ]" },
-                    ext: { s: "querying cloud network...", b: "connecting resolver. [ processing ]" },
-                    succ: { s: "UID decoded", b: "process complete. [ done ]" },
-                    fail: { s: "no match found", b: "unresolved. [ failed ]" },
-                    err: { s: "network dropped", b: "server unresponsive. [ error ]" }
+                    idle: { s: "idle", b: "SYS: ACTIVE", color: "bg-[#346538]" },
+                    parse: { s: "parsing link...", b: "SYS: PARSING", color: "bg-[#1F6C9F] animate-pulse" },
+                    ext: { s: "resolving...", b: "SYS: RESOLVING", color: "bg-[#956400] animate-pulse" },
+                    succ: { s: "decoded", b: "SYS: COMPLETED", color: "bg-[#346538]" },
+                    fail: { s: "failed", b: "SYS: PAYLOAD_ERR", color: "bg-[#9F2F2D]" },
+                    err: { s: "network error", b: "SYS: TIMEOUT", color: "bg-[#9F2F2D]" }
                 },
                 dyn: {
-                    signal: "loading resolver engine...",
-                    scan: "querying upstream server...",
-                    succOk: "✔ successfully hit raw UID",
-                    method: "backend architecture :",
-                    nameLabel: "display name:",
-                    uidLabel: "system UID  :",
-                    noName: "(unknown)",
-                    copyBtn: "(copy)",
-                    failOk: "✘ extraction failed",
-                    failDes: "verify vanity URL syntax or network policy",
-                    errSrv: "✘ backend API unreachable",
-                    errRateLimit: "too many API requests. please try again in 1 minute."
+                    signal: "Loading vanity link parser...",
+                    scan: "Querying cloud resolver...",
+                    succOk: "Resolved UID / Logic: ",
+                    method: "Engine",
+                    nameLabel: "Name: ",
+                    uidLabel: "TAP THE ID TO COPY RESULT",
+                    copyFeedback: "Copied ✓",
+                    clickToCopy: "Profile UID resolved.",
+                    noName: "(Unknown Profile)",
+                    failOk: "Failed to map URL",
+                    failDes: "Verify vanity URL syntax. The page might not exist, or external API hits are restricted.",
+                    errSrv: "Backend API unreachable",
+                    errRateLimit: "Too many requests. Please wait 1 minute.",
+                    run: "[ RESOLVE UID ]",
+                    running: "[ RESOLVING... ]"
                 }
             }
         };
 
-        document.querySelectorAll('.lang-vi').forEach(el => currentLang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
-        document.querySelectorAll('.lang-en').forEach(el => currentLang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
-        if(document.getElementById('fb-url')) document.getElementById('fb-url').placeholder = i18n[currentLang].ph;
+        // Top Progress Bar Loader logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.style.width = '30%';
+                setTimeout(() => { loader.style.width = '70%'; }, 100);
+                setTimeout(() => { loader.style.width = '100%'; }, 300);
+                setTimeout(() => { loader.style.opacity = '0'; }, 550);
+                setTimeout(() => { loader.style.width = '0%'; loader.style.opacity = '1'; }, 850);
+            }
+        });
 
-        function updateStatusGlobal(stateKey, colorClass) {
+        function applyLang() {
+            document.querySelectorAll('.lang-vi').forEach(el => currentLang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+            document.querySelectorAll('.lang-en').forEach(el => currentLang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
+            document.getElementById('fb-url').placeholder = i18n[currentLang].ph;
+        }
+        applyLang();
+
+        function toggleLang() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            localStorage.setItem('fb_tool_lang', currentLang);
+            applyLang();
+            updateStatusGlobal(currentState);
+            renderDynamicState();
+            updateButtonState();
+        }
+
+        function updateStatusGlobal(stateKey) {
             currentState = stateKey;
-            const loc = i18n[currentLang].states[stateKey];
-            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = loc.s; el.className = `app-status-text font-medium ${colorClass} text-sm`; });
-            document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = loc.b; });
+        }
+
+        function updateButtonState() {
+            const btn = document.getElementById('btn-submit');
+            const runText = i18n[currentLang].dyn.run;
+            const runningText = i18n[currentLang].dyn.running;
+            
+            if (currentState === 'ext') {
+                btn.innerHTML = `${runningText} <i class="ph ph-circle-notch animate-spin text-[10px] ml-1"></i>`;
+            } else {
+                btn.innerHTML = `${runText}`;
+            }
         }
 
         function renderDynamicState() {
             const loc = i18n[currentLang].dyn;
             const resCont = document.getElementById('result-container');
+            const wrapper = document.getElementById('input-area-wrapper');
 
             if (currentState === 'idle') {
-                resCont.innerHTML = '';
+                hideResultContainer();
             } else if (currentState === 'parse') {
-                resCont.innerHTML = `<span class="pulse-text text-gray-500">${loc.signal}</span>`;
+                showResultContainer(`<div class="text-[#787774] font-mono text-[11px] flex items-center gap-1.5"><i class="ph ph-circle-notch animate-spin"></i> ${loc.signal}</div>`);
             } else if (currentState === 'ext') {
-                resCont.innerHTML = `<span class="pulse-text text-orange-500">${loc.scan}</span>`;
+                showResultContainer(`<div class="text-[#787774] font-mono text-[11px] flex items-center gap-1.5"><i class="ph ph-hourglass-simple animate-spin"></i> ${loc.scan}</div>`);
             } else if (currentState === 'succ') {
-                /* Render tên (nếu có) rồi mới tới UID — đảm bảo user xác nhận đúng người */
-                const nameRow = lastData.name
-                    ? `<div class="flex flex-col mt-2">
-                            <span class="text-gray-400 text-xs uppercase tracking-widest mb-1">${loc.nameLabel}</span>
-                            <span class="font-bold text-gray-900 text-xl">${lastData.name}</span>
-                        </div>`
-                    : `<div class="flex flex-col mt-2">
-                            <span class="text-gray-400 text-xs uppercase tracking-widest mb-1">${loc.nameLabel}</span>
-                            <span class="text-gray-400 italic">${loc.noName}</span>
-                        </div>`;
-
-                resCont.innerHTML = `
-                    <div class="text-green-600 font-bold mb-3 text-lg">${loc.succOk}</div>
-                    <div class="space-y-4 relative">
-                        <div class="flex items-center"><span class="text-gray-400 min-w-[100px]">${loc.method}</span> <span class="text-gray-600 ml-0 font-semibold bg-gray-50 px-2 py-0.5 rounded border border-gray-100">[${lastData.method}]</span></div>
-                        ${nameRow}
-                        <div class="flex flex-col mt-2">
-                            <span class="text-gray-400 text-xs uppercase tracking-widest mb-1">${loc.uidLabel}</span>
-                            <div class="flex items-center">
-                                <span class="font-bold text-black border-b-2 border-green-500 text-2xl select-all cursor-text">${lastData.uid}</span>
-                                <span class="text-gray-400 text-sm ml-4 cursor-pointer copy-btn hover:text-black font-semibold border border-transparent hover:border-gray-200 px-2 py-1 rounded transition-all select-none" id="copy-btn" onclick="copyToClipboard('${lastData.uid}')">${loc.copyBtn}</span>
+                const displayName = lastData.name ? lastData.name : loc.noName;
+                
+                const html = `
+                    <div class="space-y-2 text-left relative" id="result-text-pure">
+                        <div class="flex items-center justify-between border-b border-[#EAEAEA] pb-1.5 stagger-item">
+                            <span class="text-[#787774] font-semibold text-[9px] uppercase font-mono tracking-wider">
+                                ${loc.succOk} ${lastData.method}
+                            </span>
+                            <span id="copy-feedback-toast" class="text-[9px] font-mono text-[#346538] font-bold tracking-widest opacity-0 transition-opacity duration-300">
+                                ${loc.copyFeedback}
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-1 stagger-item py-1">
+                            <div class="text-[10px] font-mono text-[#787774] tracking-wide uppercase flex items-center gap-1">
+                                <span>${loc.nameLabel}</span>
+                                <span class="font-bold text-[#2F3437]">${displayName}</span>
+                            </div>
+                            <div class="font-mono text-3xl font-bold tracking-tight text-[#111111] hover:text-[#956400] cursor-pointer break-all select-all transition-colors duration-200" 
+                                 id="result-id-pure" 
+                                 onclick="copyResult('${lastData.uid}')">
+                                 ${lastData.uid}
                             </div>
                         </div>
+                        
+                        <div class="text-[8px] font-mono text-[#A2A19E] tracking-widest uppercase flex items-center gap-1.2 stagger-item">
+                            <i class="ph ph-copy"></i> ${loc.uidLabel}
+                        </div>
                     </div>`;
+                showResultContainer(html);
+                
+                setTimeout(() => {
+                    const items = resCont.querySelectorAll('.stagger-item');
+                    items.forEach((item, idx) => {
+                        setTimeout(() => { item.classList.add('active'); }, idx * 80);
+                    });
+                }, 50);
             } else if (currentState === 'fail') {
                 const failMsg = (lastData && lastData.error && lastData.error.includes("Quá nhiều")) ? loc.errRateLimit : loc.failDes;
-                resCont.innerHTML = `<div class="text-red-500 font-bold mb-2 text-lg">${loc.failOk}</div><div class="text-gray-600 text-base border-l-2 border-red-500 pl-3">${failMsg}</div>`;
+                const html = `
+                    <div class="space-y-2 text-left">
+                        <div class="border-b border-[#EAEAEA] pb-1.5">
+                            <span class="text-[#9F2F2D] font-bold text-[9px] uppercase font-mono tracking-wider">${loc.failOk}</span>
+                        </div>
+                        <p class="text-[#9F2F2D] text-xs leading-relaxed opacity-90">${failMsg}</p>
+                    </div>`;
+                showResultContainer(html);
+                
+                wrapper.classList.add('shake');
+                setTimeout(() => { wrapper.classList.remove('shake'); }, 400);
             } else if (currentState === 'err') {
-                resCont.innerHTML = `<span class="text-red-500 font-medium text-lg">${loc.errSrv}</span>`;
+                const html = `
+                    <div class="space-y-2 text-left">
+                        <div class="border-b border-[#EAEAEA] pb-1.5">
+                            <span class="text-[#9F2F2D] font-bold text-[9px] uppercase font-mono tracking-wider">${loc.errSrv}</span>
+                        </div>
+                    </div>`;
+                showResultContainer(html);
+                
+                wrapper.classList.add('shake');
+                setTimeout(() => { wrapper.classList.remove('shake'); }, 400);
             }
+        }
+
+        function showResultContainer(contentHTML) {
+            const resCont = document.getElementById('result-container');
+            resCont.innerHTML = contentHTML;
+            resCont.style.height = "auto";
+            const height = resCont.scrollHeight + "px";
+            resCont.style.height = "0px";
+            resCont.style.overflow = "hidden";
+            
+            resCont.offsetHeight; // trigger reflow
+            
+            resCont.style.height = height;
+            resCont.classList.remove('opacity-0', 'scale-[0.97]', 'translate-y-1');
+            resCont.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                if (currentState === 'succ' || currentState === 'fail' || currentState === 'err') {
+                    resCont.style.height = "auto";
+                    resCont.style.overflow = "visible";
+                }
+            }, 300);
+        }
+
+        function hideResultContainer() {
+            const resCont = document.getElementById('result-container');
+            resCont.style.height = "0px";
+            resCont.style.overflow = "hidden";
+            resCont.classList.add('opacity-0', 'scale-[0.97]', 'translate-y-1');
+            resCont.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+            setTimeout(() => { resCont.innerHTML = ''; }, 300);
         }
 
         let typingTimer;
         const inputEl = document.getElementById('fb-url');
-        const loadingEl = document.getElementById('loading-indicator');
 
         inputEl.addEventListener('input', function(e) {
             clearTimeout(typingTimer);
             const url = e.target.value.trim();
             if (url === '') { 
-                updateStatusGlobal('idle', 'text-gray-500'); 
-                loadingEl.classList.add('hidden');
+                updateStatusGlobal('idle'); 
                 renderDynamicState();
                 return; 
             }
-            updateStatusGlobal('parse', 'text-blue-500'); 
-            loadingEl.classList.remove('hidden');
+            updateStatusGlobal('parse'); 
             renderDynamicState();
             typingTimer = setTimeout(() => processQuery(url), 700);
         });
 
+        function submitQuery() {
+            const url = inputEl.value.trim();
+            if (!url) return;
+            processQuery(url);
+        }
+
         async function processQuery(url) {
-            updateStatusGlobal('ext', 'text-orange-500 pulse-text');
+            updateStatusGlobal('ext');
             renderDynamicState(); 
+            updateButtonState();
+            
+            inputEl.classList.add('opacity-50');
+            
             try {
                 const response = await fetch('/api/find_uid', { 
                     method: 'POST', 
                     headers: { 'Content-Type': 'application/json', 'X-Origin-Token': FRONTEND_TOKEN }, 
-                    body: JSON.stringify({ url: url }) 
+                    body: JSON.stringify({ url }) 
                 });
                 const data = await response.json();
                 lastData = data;
-                if (response.ok && data.success) updateStatusGlobal('succ', 'text-green-600');
-                else updateStatusGlobal('fail', 'text-red-500');
-                
-                loadingEl.classList.add('hidden');
+                if (response.ok && data.success) updateStatusGlobal('succ');
+                else updateStatusGlobal('fail');
                 renderDynamicState();
             } catch (error) { 
-                updateStatusGlobal('err', 'text-red-500'); 
-                loadingEl.classList.add('hidden');
+                updateStatusGlobal('err'); 
                 renderDynamicState();
+            } finally {
+                inputEl.classList.remove('opacity-50');
+                updateButtonState();
             }
         }
 
-        async function copyToClipboard(text) {
+        async function copyResult(text) {
             try {
                 await navigator.clipboard.writeText(text);
-                const copyBtn = document.getElementById('copy-btn');
-                if(copyBtn) {
-                    const original = copyBtn.innerText;
-                    copyBtn.innerText = currentLang === 'vi' ? '(đã lưu!)' : '(copied!)';
-                    copyBtn.className = 'text-green-500 text-sm ml-4 font-bold select-none transition-all';
-                    setTimeout(() => { copyBtn.innerText = original; copyBtn.className = 'text-gray-400 text-sm ml-4 cursor-pointer copy-btn hover:text-black font-semibold border border-transparent hover:border-gray-200 px-2 py-1 rounded transition-all select-none'; }, 2500);
+                const toast = document.getElementById('copy-feedback-toast');
+                if (toast) {
+                    toast.classList.remove('opacity-0');
+                    toast.classList.add('opacity-100');
+                    setTimeout(() => {
+                        toast.classList.remove('opacity-100');
+                        toast.classList.add('opacity-0');
+                    }, 1200);
                 }
             } catch (err) {}
         }
-        updateStatusGlobal('idle', 'text-gray-500');
+        
+        updateStatusGlobal('idle');
     </script>
 </body>
 </html>

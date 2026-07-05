@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Xử lý hàng loạt - Lấy ID Post FB siêu chuẩn</title>
     <meta name="description" content="Công cụ xử lý danh sách hàng loạt giúp lấy id post fb tự động từ hàng ngàn link Facebook cùng lúc. Hiệu suất cao, chính xác 100%.">
     <meta name="keywords" content="lấy id post fb hàng loạt, get fb id batch, trích xuất id facebook số lượng lớn">
@@ -10,106 +10,229 @@
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        body { font-family: 'Inter', 'Roboto', sans-serif; background-color: #ffffff; color: #2c2c2c; overflow-x: hidden; }
-        ::selection { background-color: #e2e8f0; }
-        .nav-text { color: #888888; font-size: 0.85rem; letter-spacing: 0.05em; line-height: 1.4; }
-        .mono-text { font-family: monospace; }
+        :root {
+            --ease-out-custom: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        body { 
+            font-family: 'Geist', -apple-system, sans-serif; 
+            background-color: #F7F6F3; 
+            color: #2F3437; 
+            overflow-x: hidden; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::selection { background-color: #FBF3DB; color: #956400; }
+        .nav-text { color: #787774; font-size: 0.8rem; letter-spacing: 0.05em; font-family: 'Geist Mono', monospace; }
+        .mono-text { font-family: 'Geist Mono', monospace; }
+        
         .hover-underline { position: relative; display: inline-block; text-decoration: none; color: inherit; }
-        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .hover-underline::after { content: ''; position: absolute; width: 100%; height: 1px; bottom: -2px; left: 0; background-color: currentColor; transform: scaleX(0); transform-origin: bottom left; transition: transform 0.3s var(--ease-out-custom); }
         .hover-underline:hover::after { transform: scaleX(1); }
-        /* Nút Upload theo style chữ gạch chân - đồng bộ phong cách với các trang */
-        .btn-upload {
-            display: inline-block; border: none; background: none; outline: none; cursor: pointer;
-            font-family: inherit; font-size: 1.15rem; font-weight: 700; color: #1a1a1a;
-            position: relative; padding: 0; text-decoration: none;
+        
+        /* Floating Glass Header */
+        .floating-header {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 2rem);
+            max-width: 56rem; /* max-w-4xl */
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px; /* Bo cong viền góc mềm mại */
+            padding: 12px 20px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 8px -1px rgba(0, 0, 0, 0.02);
+            z-index: 50;
+            transition: all 0.3s var(--ease-out-custom);
         }
-        .btn-upload::after {
-            content: ''; position: absolute; width: 100%; height: 2px;
-            bottom: -2px; left: 0; background-color: currentColor;
-            transform: scaleX(1); transform-origin: bottom left;
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        
+        /* Upload Area phẳng lì, bo viền cực mịn, tối giản hiện đại */
+        .upload-area {
+            background-color: #FFFFFF;
+            border: 1px dashed #EAEAEA;
+            border-radius: 16px; 
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-custom);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
-        .btn-upload:hover::after { transform: scaleX(0.6); }
-        .btn-upload:active { opacity: 0.6; }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #111111;
+            background-color: #FBFBFA;
+            box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.02), 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .upload-area:active {
+            transform: scale(0.98);
+        }
+        
+        /* Nút bấm Mobile phẳng tinh xảo */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #111111;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.75rem;
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 12px 20px;
+            border-radius: 8px; 
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s var(--ease-out-custom);
+            width: 100%;
+        }
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+
+        /* Đồng bộ chiều cao cột hàng đợi với cột upload zone */
         .status-container {
-            min-height: 4rem; max-height: 50vh; overflow-y: auto; margin-top: 1.5rem;
-            border-left: 2px solid #f0f0f0; padding-left: 1.25rem;
+            flex: 1;
+            min-height: 8rem;
+            max-height: 200px; 
+            overflow-y: auto; 
+            margin-top: 0.5rem;
+            border-left: 1.5px solid #EAEAEA; 
+            padding-left: 1rem;
+            scroll-behavior: smooth;
         }
-        .status-container::-webkit-scrollbar { width: 4px; }
-        .status-container::-webkit-scrollbar-track { background: #f1f1f1; }
-        .status-container::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
-        .pulse-text { animation: pulse-op 1.5s ease-in-out infinite; }
-        @keyframes pulse-op { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .status-container::-webkit-scrollbar { width: 3px; }
+        .status-container::-webkit-scrollbar-track { background: #F7F6F3; }
+        .status-container::-webkit-scrollbar-thumb { background: #EAEAEA; border-radius: 2px; }
+        
+        .fade-in { animation: fadeIn 0.6s var(--ease-out-custom) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* SVG Logo vẽ nét chuyển động khi tải trang */
+        @keyframes drawStroke {
+            from { stroke-dashoffset: 120; opacity: 0; }
+            to { stroke-dashoffset: 0; opacity: 1; }
+        }
+        .logo-animate rect, .logo-animate path {
+            stroke-dasharray: 120;
+            stroke-dashoffset: 120;
+            animation: drawStroke 1.5s var(--ease-out-custom) forwards;
+        }
+
+        /* sliding underline menu */
+        #nav-underline {
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-12 relative w-full overflow-hidden">
+<body class="min-h-screen flex flex-col items-center justify-between p-6 pt-28 sm:pt-32 sm:p-12 relative w-full overflow-x-hidden select-none">
 
-    <!-- HEADER CORNERS - đồng bộ với index.html -->
-    <div class="absolute top-10 left-10 nav-text z-10">
-        <p class="lang-vi mb-1">trạng thái tải</p>
-        <p class="lang-en hidden mb-1">upload status</p>
-        <p class="app-status-text font-medium text-gray-500">
-            <span class="lang-vi">đang rảnh (bạn chọn file đi)</span>
-            <span class="lang-en hidden">idle (choose a file)</span>
-        </p>
-    </div>
+    <!-- Top Progress Bar Loader -->
+    <div class="fixed top-0 left-0 w-0 h-[2px] bg-[#111111] z-50 transition-all duration-300 ease-out" id="page-loader"></div>
 
-    <div class="absolute top-10 right-10 nav-text flex flex-col items-end z-10">
-        <h1 class="mono-text font-bold text-gray-800 hover-underline text-lg lang-vi">lấy id hàng loạt</h1>
-        <h1 class="mono-text font-bold text-gray-800 hover-underline text-lg lang-en hidden">batch extractor</h1>
-        <a href="/" class="text-gray-400 hover:text-black font-semibold mt-2 text-xs uppercase tracking-widest bg-gray-50 px-2 py-1 rounded inline-block">
-            <span class="lang-vi">« trang chủ</span>
-            <span class="lang-en hidden">« home</span>
-        </a>
-    </div>
-
-    <div class="absolute bottom-10 left-10 nav-text z-10">
-        <p>- <a href="https://github.com/tanbaycu" target="_blank" class="hover-underline font-semibold text-gray-800">tanbaycu</a> | <a href="https://github.com/tanbaycu/get_post_id/issues" target="_blank" class="hover-underline text-gray-500">issues</a></p>
-    </div>
-
-    <div class="absolute bottom-10 right-10 nav-text z-10">
-        <p class="app-bottom-text">
-            <span class="lang-vi">chưa có dữ liệu. [ chờ file ]</span>
-            <span class="lang-en hidden">no data. [ waiting for file ]</span>
-        </p>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <div class="max-w-3xl w-full text-left space-y-8 fade-in">
-        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">đây là chế độ xử lý hàng loạt. thay vì dán từng link, bạn chuẩn bị một file <span class="mono-text text-black font-bold bg-gray-100 px-1.5 py-0.5">.txt</span> chứa danh sách link — mỗi link một dòng — rồi tải lên. hệ thống sẽ tự động bóc tách tuần tự.</span>
-            <span class="lang-en hidden">batch processing mode. prepare a <span class="mono-text text-black font-bold bg-gray-100 px-1.5 py-0.5">.txt</span> file with one link per line, upload it, and the engine will extract sequentially.</span>
-        </p>
-
-        <p class="leading-loose text-[1.15rem] text-gray-800 tracking-wide">
-            <span class="lang-vi">ngoài ra, bạn có thể <a href="/" class="hover-underline font-bold text-gray-900">lấy id bài viết đơn lẻ</a> hoặc <a href="/find-uid" class="hover-underline font-bold text-gray-900">tìm uid cá nhân/page</a>.</span>
-            <span class="lang-en hidden">alternatively, <a href="/" class="hover-underline font-bold text-gray-900">extract single post id</a> or <a href="/find-uid" class="hover-underline font-bold text-gray-900">find profile uid</a>.</span>
-        </p>
-
-        <!-- Upload trigger -->
-        <div class="mt-4">
-            <input type="file" id="file-upload" class="hidden" accept=".txt">
-            <button class="btn-upload" onclick="document.getElementById('file-upload').click()">
-                <span class="lang-vi">[ chọn file .txt để tải lên ]</span>
-                <span class="lang-en hidden">[ select .txt file to upload ]</span>
-            </button>
-            <span class="nav-text ml-6" id="filename-display"></span>
+    <!-- FLOATING GLASS HEADER: Logo bên trái, quay lại trang chủ bên phải, không hiển thị trạng thái máy chủ -->
+    <div class="floating-header flex justify-between items-center nav-text">
+        <!-- Logo và Tên thương hiệu bên trái -->
+        <div class="flex items-center gap-2">
+            <svg class="logo-animate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="6" stroke="#111111" stroke-width="2"/>
+                <path d="M18 10h-2c-1.1 0-2 .9-2 2v10M11 14h6" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 21h-3v-3" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 22l6-6" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="font-bold text-[#111111] text-[11px] uppercase tracking-widest font-mono">fb://id</span>
         </div>
 
-        <!-- Result area -->
-        <div class="status-container mono-text text-[0.9rem] tracking-tight break-words" id="result-container"></div>
-
-        <!-- Download link -->
-        <div id="download-area" class="hidden pt-4 border-t border-gray-100">
-            <span class="font-bold text-green-600 hover-underline cursor-pointer" onclick="downloadResultFile()">
-                <span class="lang-vi">[ tải kết quả về (post_ids.txt) ]</span>
-                <span class="lang-en hidden">[ download results (post_ids.txt) ]</span>
-            </span>
+        <div class="flex items-center gap-5">
+            <a href="/" class="text-[9px] text-[#787774] hover:text-[#111111] font-bold tracking-widest bg-white/50 px-2.5 py-1.5 rounded-lg border border-[#EAEAEA] transition-all active:scale-95 whitespace-nowrap">
+                <span class="lang-vi">« TRANG CHỦ</span>
+                <span class="lang-en hidden">« HOME</span>
+            </a>
         </div>
+    </div>
+
+    <!-- MAIN BODY -->
+    <div class="max-w-4xl w-full text-left space-y-8 my-auto fade-in z-10 py-6">
+        <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 bg-[#EDF3EC] text-[#346538] border border-[#rgba(0,0,0,0.03)] px-2.5 py-0.5 rounded-lg text-[10px] font-mono">
+                <span>protocol: batch_processor_minimal</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl tracking-tight text-[#111111] leading-[1.05]" style="font-family: 'Instrument Serif', serif; font-style: italic; letter-spacing: -0.02em;">
+                <span class="lang-vi">trích xuất hàng loạt.</span>
+                <span class="lang-en hidden">batch extraction.</span>
+            </h1>
+            
+            <p class="leading-relaxed text-[#787774] text-xs max-w-[60ch]">
+                <span class="lang-vi">Tải lên danh sách URL bài viết Facebook từ tệp văn bản dạng <span class="mono-text text-[#2F3437] font-bold bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[#EAEAEA]">.txt</span> (mỗi dòng một đường dẫn).</span>
+                <span class="lang-en hidden">Upload a plain text file (.txt format, one URL per line). The engine parses and decodes each target sequentially.</span>
+            </p>
+        </div>
+
+        <!-- Navigation Menu with Sliding Underline -->
+        <div class="relative flex flex-wrap gap-x-6 gap-y-2 text-[10px] sm:text-xs font-mono text-[#787774] border-b border-[#EAEAEA] pb-3" id="nav-wrapper">
+            <div class="absolute bottom-0 h-[1.5px] bg-[#111111] transition-all duration-300" id="nav-underline" style="left: 0; width: 0;"></div>
+            
+            <a href="/find-uid" class="nav-link py-1 hover:text-[#111111] transition-colors" data-index="1">
+                <span>01.</span> <span class="lang-vi">Tìm UID cá nhân/Page</span><span class="lang-en hidden">Find profile UID</span>
+            </a>
+            <a href="/batch" class="nav-link py-1 hover:text-[#111111] transition-colors" data-index="2">
+                <span>02.</span> <span class="lang-vi">Chế độ tải file hàng loạt</span><span class="lang-en hidden">Batch mode</span>
+            </a>
+            <a href="/api-docs" class="nav-link py-1 hover:text-[#111111] transition-colors" data-index="3">
+                <span>03.</span> <span class="lang-vi">Tài liệu API</span><span class="lang-en hidden">API docs</span>
+            </a>
+        </div>
+
+        <!-- Layout Responsive di động hoàn chỉnh -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <div class="md:col-span-6">
+                <input type="file" id="file-upload" class="hidden" accept=".txt">
+                <div class="upload-area" id="drop-zone" onclick="document.getElementById('file-upload').click()">
+                    <div class="space-y-3">
+                        <i class="ph ph-file-arrow-up text-[#787774] text-3xl"></i>
+                        <p class="text-xs font-semibold text-[#2F3437] lang-vi">[ Chọn hoặc thả tệp .txt tại đây ]</p>
+                        <p class="text-xs font-semibold text-[#2F3437] lang-en hidden">[ Choose or drop a .txt file ]</p>
+                        <span class="text-[9px] text-[#A2A19E] font-mono block" id="filename-display">chưa chọn tệp tin</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-6">
+                <!-- Result Area (Bo cong 16px, rounded-2xl, chiều cao stretch tự co dãn đồng bộ) -->
+                <div class="bg-white border border-[#EAEAEA] rounded-2xl p-5 shadow-sm w-full h-full flex flex-col justify-between">
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-[9px] uppercase font-mono tracking-widest text-[#787774] block border-b border-[#F7F6F3] pb-2">Hàng đợi tiến trình:</span>
+                        
+                        <!-- Result Queue Status -->
+                        <div class="status-container font-mono text-[10px] tracking-tight break-all flex-1" id="result-container">
+                            <div class="text-[#A2A19E] italic text-center py-4">chờ tải tệp tin...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Download Button -->
+                    <div id="download-area" class="hidden border-t border-[#EAEAEA] pt-3">
+                        <button class="btn-action shadow-none" onclick="downloadResultFile()">
+                            <span class="lang-vi flex items-center justify-center gap-1.5">Tải xuống kết quả (.txt) <i class="ph ph-download-simple"></i></span>
+                            <span class="lang-en hidden flex items-center justify-center gap-1.5">Download results (.txt) <i class="ph ph-download-simple"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEAK ARTISTIC MINIMALIST FOOTER -->
+    <div class="w-full max-w-4xl z-10 flex justify-center text-[10px] font-mono tracking-widest text-[#A2A19E] pt-16 select-none mt-auto">
+        <a href="https://github.com/tanbaycu" target="_blank" class="hover:text-[#111111] transition-colors duration-200">tanbaycu.2026</a>
     </div>
 
     <script>
@@ -117,81 +240,110 @@
         const fileInput = document.getElementById('file-upload');
         const resultContainer = document.getElementById('result-container');
         const downloadArea = document.getElementById('download-area');
+        const dropZone = document.getElementById('drop-zone');
         let extractedResults = [];
 
-        /* ── Đồng bộ ngôn ngữ từ localStorage ── */
-        function applyLang(lang) {
+        function applyLang() {
+            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
             document.querySelectorAll('.lang-vi').forEach(el => lang === 'vi' ? el.classList.remove('hidden') : el.classList.add('hidden'));
             document.querySelectorAll('.lang-en').forEach(el => lang === 'en' ? el.classList.remove('hidden') : el.classList.add('hidden'));
         }
-        const savedLang = localStorage.getItem('fb_tool_lang') || 'vi';
-        applyLang(savedLang);
+        applyLang();
 
-        function updateStatus(stateKey) {
-            const texts = {
-                idle:     { vi: 'đang rảnh (bạn chọn file đi)',   en: 'idle (choose a file)',     b_vi: 'chưa có dữ liệu. [ chờ file ]',    b_en: 'no data. [ waiting for file ]',   cls: 'text-gray-500' },
-                reading:  { vi: 'đang đọc file...',               en: 'reading file...',          b_vi: 'file đang được nạp. [ chờ ]',       b_en: 'file loaded. [ wait ]',            cls: 'text-blue-500' },
-                proc:     { vi: 'đang xử lý hàng loạt...',        en: 'processing batch...',      b_vi: '',                                  b_en: '',                                 cls: 'text-orange-500 pulse-text' },
-                done:     { vi: 'hoàn thành',                     en: 'done',                     b_vi: '',                                  b_en: '',                                 cls: 'text-green-600' },
-                empty:    { vi: 'file trống / lỗi',               en: 'file empty / error',       b_vi: 'file hỏng. [ lỗi ]',                b_en: 'file broken. [ error ]',           cls: 'text-red-500' },
-            };
-            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
-            const t = texts[stateKey];
-            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = t[`${lang}`] || t.vi; el.className = `app-status-text font-medium ${t.cls}`; });
-            if (t.b_vi) document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = t[`b_${lang}`] || t.b_vi; });
-        }
+        // Top Progress Bar Loader logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.style.width = '30%';
+                setTimeout(() => { loader.style.width = '70%'; }, 100);
+                setTimeout(() => { loader.style.width = '100%'; }, 300);
+                setTimeout(() => { loader.style.opacity = '0'; }, 550);
+                setTimeout(() => { loader.style.width = '0%'; loader.style.opacity = '1'; }, 850);
+            }
+        });
+
+        // Drag and drop logic
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if(files.length) {
+                fileInput.files = files;
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            }
+        });
 
         fileInput.addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
             document.getElementById('filename-display').innerText = file.name;
             resetUI();
-            updateStatus('reading');
             const text = await file.text();
             const urls = text.split('\n').map(l => l.trim()).filter(l => l.length > 5);
-            if (urls.length === 0) { updateStatus('empty'); resultContainer.innerHTML = '<span class="text-red-500">✘ không tìm thấy link hợp lệ trong file</span>'; return; }
+            if (urls.length === 0) { 
+                resultContainer.innerHTML = '<span class="text-[#9F2F2D] text-[10px] font-mono">✘ Không tìm thấy liên kết hợp lệ.</span>'; 
+                return; 
+            }
             const lang = localStorage.getItem('fb_tool_lang') || 'vi';
-            resultContainer.innerHTML = `<div class="mb-4 text-gray-500">${lang === 'vi' ? `đã đọc ${urls.length} link, bắt đầu xử lý...` : `read ${urls.length} links, starting...`}</div>`;
+            resultContainer.innerHTML = `<div class="mb-3 text-[#787774] text-[10px] font-mono">${lang === 'vi' ? `Đã nạp ${urls.length} dòng. Bắt đầu...` : `Loaded ${urls.length} items. Processing...`}</div>`;
             extractedResults = [];
             processBatch(urls);
         });
 
         async function processBatch(urls) {
-            updateStatus('proc');
             let successCount = 0, failCount = 0;
             for (let i = 0; i < urls.length; i++) {
                 const url = urls[i];
-                const lang = localStorage.getItem('fb_tool_lang') || 'vi';
-                document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = `${lang === 'vi' ? 'xử lý' : 'processing'}: ${i+1}/${urls.length}`; });
                 const div = document.createElement('div');
-                div.className = 'mb-2 flex flex-col sm:flex-row sm:items-start border-b border-gray-50 pb-2';
-                div.innerHTML = `<div class="w-full sm:w-2/5 truncate text-gray-400 pr-2 mb-1 sm:mb-0 text-xs"><span class="text-gray-300 mr-1">[${i+1}]</span>${url.substring(0,45)}...</div>
-                                 <div class="w-full sm:w-3/5 line-result"><span class="pulse-text text-gray-300">scanning...</span></div>`;
+                div.className = 'mb-2.5 flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#EAEAEA] pb-2 opacity-0 scale-[0.98] translate-y-1 transition-all duration-200 var(--ease-out-custom)';
+                div.innerHTML = `<div class="truncate text-[#787774] pr-4 text-[9px] font-mono mb-1 sm:mb-0"><span class="text-[#787774] mr-1.5">[${i+1}]</span>${url.substring(0,30)}...</div>
+                                 <div class="line-result font-mono text-[9px]"><span class="animate-pulse text-[#787774]">resolving...</span></div>`;
                 resultContainer.appendChild(div);
+                
+                // Trigger transition
+                div.offsetHeight;
+                div.classList.remove('opacity-0', 'scale-[0.97]', 'translate-y-1');
+                div.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+                
                 resultContainer.scrollTop = resultContainer.scrollHeight;
                 try {
-                    const response = await fetch('/api/extract', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Origin-Token': FRONTEND_TOKEN }, body: JSON.stringify({ url }) });
+                    const response = await fetch('/api/extract', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json', 'X-Origin-Token': FRONTEND_TOKEN }, 
+                        body: JSON.stringify({ url }) 
+                    });
                     const data = await response.json();
                     const span = div.querySelector('.line-result');
                     if (response.ok && data.success) {
                         successCount++;
                         extractedResults.push(data.post_id);
-                        span.innerHTML = `<span class="text-green-500 font-bold mr-1">✔</span><span class="text-gray-300 mr-2">[${data.method}]</span><span class="font-bold select-all text-black">${data.post_id}</span>`;
+                        span.innerHTML = `<span class="text-[#346538] font-bold mr-1">✔</span><span class="text-[#787774] mr-1.5">[${data.method}]</span><span class="font-bold select-all text-[#2F3437] bg-[#FBFBFA] px-1.5 py-0.5 rounded-lg border border-[#EAEAEA]">${data.post_id}</span>`;
                     } else if (response.status === 429) {
                         failCount++;
-                        span.innerHTML = `<span class="text-orange-500 font-bold mr-1">⚠</span><span class="text-orange-400 text-xs">${data.error}</span>`;
+                        span.innerHTML = `<span class="text-[#9F2F2D] font-bold mr-1">⚠</span><span class="text-[#9F2F2D] text-[8px]">${data.error}</span>`;
                     } else {
                         failCount++;
-                        span.innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span><span class="text-gray-400 text-xs">${data.error || 'lỗi'}</span>`;
+                        span.innerHTML = `<span class="text-[#9F2F2D] font-bold mr-1">✘</span><span class="text-[#787774] text-[8px]">${data.error || 'thất bại'}</span>`;
                     }
                 } catch(e) {
                     failCount++;
-                    div.querySelector('.line-result').innerHTML = `<span class="text-red-500 font-bold mr-1">✘</span><span class="text-gray-400 text-xs">lỗi kết nối</span>`;
+                    div.querySelector('.line-result').innerHTML = `<span class="text-[#9F2F2D] font-bold mr-1">✘</span><span class="text-[#787774] text-[8px]">lỗi kết nối</span>`;
                 }
             }
-            const lang = localStorage.getItem('fb_tool_lang') || 'vi';
-            document.querySelectorAll('.app-status-text').forEach(el => { el.innerText = lang === 'vi' ? 'hoàn thành' : 'done'; el.className = 'app-status-text font-medium text-green-600'; });
-            document.querySelectorAll('.app-bottom-text').forEach(el => { el.innerText = (lang === 'vi' ? `thành công: ${successCount}` : `success: ${successCount}`) + ` | ${lang === 'vi' ? 'lỗi' : 'error'}: ${failCount}`; });
             if (extractedResults.length > 0) downloadArea.classList.remove('hidden');
         }
 
@@ -208,6 +360,87 @@
             extractedResults = [];
             fileInput.value = '';
         }
+
+        function initMagneticButtons() {
+            const btns = document.querySelectorAll('.btn-magnetic');
+            btns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+                    
+                    const span = btn.querySelector('span');
+                    if (span) {
+                        span.style.transform = `translate(${x * 0.08}px, ${y * 0.08}px)`;
+                        span.style.transition = 'none';
+                    }
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0px, 0px)';
+                    const span = btn.querySelector('span');
+                    if (span) {
+                        span.style.transform = 'translate(0px, 0px)';
+                        span.style.transition = 'transform 0.3s var(--ease-out-custom)';
+                    }
+                });
+            });
+        }
+
+        function initNavUnderline() {
+            const wrapper = document.getElementById('nav-wrapper');
+            const underline = document.getElementById('nav-underline');
+            const links = document.querySelectorAll('.nav-link');
+            
+            if (!wrapper || !underline || !links.length) return;
+            
+            let activeLink = null;
+            const currentPath = window.location.pathname;
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if (currentPath === href || (href === '/' && currentPath === '')) {
+                    activeLink = link;
+                }
+            });
+            
+            function moveUnderline(target) {
+                if (!target) {
+                    underline.style.width = '0px';
+                    return;
+                }
+                const rect = target.getBoundingClientRect();
+                const wrapperRect = wrapper.getBoundingClientRect();
+                underline.style.left = `${rect.left - wrapperRect.left}px`;
+                underline.style.width = `${rect.width}px`;
+            }
+            
+            if (activeLink) {
+                moveUnderline(activeLink);
+            }
+            
+            links.forEach(link => {
+                link.addEventListener('mouseenter', (e) => {
+                    moveUnderline(e.currentTarget);
+                });
+            });
+            
+            wrapper.addEventListener('mouseleave', () => {
+                if (activeLink) {
+                    moveUnderline(activeLink);
+                } else {
+                    underline.style.width = '0px';
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initMagneticButtons();
+            initNavUnderline();
+        });
+        initMagneticButtons();
+        initNavUnderline();
     </script>
 </body>
 </html>
