@@ -58,7 +58,7 @@
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 2rem);
-            max-width: 48rem; /* max-w-3xl */
+            max-width: 56rem; /* max-w-4xl */
             background-color: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -77,8 +77,15 @@
             background-color: #FFFFFF; 
             border: 1px solid #EAEAEA; 
             border-radius: 12px; 
-            padding: 1.5rem; 
+            padding: 1rem; 
             word-break: break-all; 
+            max-width: 100%;
+            overflow: hidden;
+        }
+        @media (min-width: 640px) {
+            .req-box {
+                padding: 1.5rem;
+            }
         }
         .endpoint-title { 
             font-weight: 700; 
@@ -153,7 +160,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col p-8 pt-28 sm:pt-32 pb-12 relative w-full overflow-x-hidden md:items-center">
+<body class="min-h-screen flex flex-col p-4 sm:p-8 pt-24 sm:pt-32 pb-12 relative w-full overflow-x-hidden md:items-center">
 
     <!-- Top Progress Bar Loader -->
     <div class="fixed top-0 left-0 w-0 h-[2px] bg-[#111111] z-50 transition-all duration-300 ease-out" id="page-loader"></div>
@@ -179,7 +186,7 @@
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 w-full max-w-3xl text-left space-y-12 fade-in z-10 relative">
+    <div class="flex-1 w-full max-w-4xl text-left space-y-12 fade-in z-10 relative">
         
         <div class="space-y-4">
             <div class="inline-flex items-center gap-2 bg-[#EDF3EC] text-[#346538] border border-[#rgba(0,0,0,0.03)] px-3 py-1 rounded-lg text-xs font-mono">
@@ -240,19 +247,19 @@
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-vi">Header yêu cầu:</p>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-en hidden">Required Header:</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#2F3437] select-all overflow-x-auto">X-API-Token: &lt;Public Token của bạn&gt;</pre>
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#2F3437] select-all overflow-x-auto w-full max-w-full block">X-API-Token: &lt;Public Token của bạn&gt;</pre>
                 </div>
 
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2">Payload (JSON):</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#1F6C9F] select-all overflow-x-auto">{
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#1F6C9F] select-all overflow-x-auto w-full max-w-full block">{
   "url": "https://www.facebook.com/share/p/..."
 }</pre>
                 </div>
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-vi">Phản hồi thành công (JSON):</p>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-en hidden">Success Response (JSON):</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#346538] select-all overflow-x-auto">{
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#346538] select-all overflow-x-auto w-full max-w-full block">{
   "success": true,
   "post_id": "123456789...",
   "method": "api_resolver"
@@ -277,19 +284,19 @@
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-vi">Header yêu cầu:</p>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-en hidden">Required Header:</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#2F3437] select-all overflow-x-auto">X-API-Token: &lt;Public Token của bạn&gt;</pre>
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#2F3437] select-all overflow-x-auto w-full max-w-full block">X-API-Token: &lt;Public Token của bạn&gt;</pre>
                 </div>
 
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2">Payload (JSON):</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#1F6C9F] select-all overflow-x-auto">{
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#1F6C9F] select-all overflow-x-auto w-full max-w-full block">{
   "url": "https://www.facebook.com/tanbaycu.kaiser/"
 }</pre>
                 </div>
                 <div>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-vi">Phản hồi thành công (JSON):</p>
                     <p class="font-mono font-semibold text-[#2F3437] mb-2 lang-en hidden">Success Response (JSON):</p>
-                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#346538] select-all overflow-x-auto">{
+                    <pre class="bg-[#FBFBFA] border border-[#EAEAEA] p-3 rounded-lg font-mono text-xs text-[#346538] select-all overflow-x-auto w-full max-w-full block">{
   "success": true,
   "uid": "10006766...",
   "name": "Trần Minh Tân",
